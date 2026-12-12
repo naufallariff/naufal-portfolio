@@ -10,6 +10,6 @@ Local validation: content and asset tests, ESLint, TypeScript and production bui
 
 ## Slideshow and image update
 
-Both project cards now use swipeable screenshot slideshows with pause controls. Autoplay stops outside the viewport, in inactive tabs, during interaction, and when reduced motion is requested. Native scroll snapping replaces card layout/scale animations; moving cards use stable surfaces without backdrop blur. Project destinations and source repositories use labeled website and GitHub icons.
+Both project cards now use swipeable screenshot slideshows with pause controls. Autoplay stops outside the viewport, in inactive tabs, during interaction, and when reduced motion is requested. Native scroll snapping replaces card layout/scale animations; moving cards use stable surfaces without backdrop blur. Each project has one website icon linking to its live website or release page.
 
 All served photos and screenshots use WebP. Screenshot conversion is lossless; the profile photo uses lossy WebP compression. Source asset size is reduced by 35% across seven used images. The landing slideshow includes actual captures of its product catalog and business section.

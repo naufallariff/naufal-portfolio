@@ -12,12 +12,12 @@ const PROJECTS = [
         { src: "/images/projects/uwais-dashboard-light.webp", label: "dashboard" },
         { src: "/images/projects/uwais-dashboard-dark.webp", label: "dark" },
         { src: "/images/projects/uwais-receipt-designer.webp", label: "receipt" },
-    ], href: "https://naufallariff.github.io/uwais-telur-releases/", github: "https://github.com/naufallariff/uwais-telur-releases" },
+    ], href: "https://naufallariff.github.io/uwais-telur-releases/" },
     { id: "uwaisWebsite", category: "web", images: [
         { src: "/images/projects/uwais-website-live.webp", label: "website" },
         { src: "/images/projects/uwais-website-products.webp", label: "products" },
         { src: "/images/projects/uwais-website-about.webp", label: "about" },
-    ], href: "https://uwais-telur-website.pages.dev/", github: "https://github.com/naufallariff/uwais-telur-website" },
+    ], href: "https://uwais-telur-website.pages.dev/" },
 ];
 const FILTERS: { id: Category; labelKey: string }[] = [
     { id: "all", labelKey: "filterAll" }, { id: "web", labelKey: "filterWeb" }, { id: "data", labelKey: "filterData" },
@@ -68,11 +68,6 @@ export function ProjectSlider() {
                                         {tags.map((tag) => <span key={tag} className="rounded-md bg-black/5 px-3 py-1 text-xs font-medium text-slate-600 dark:bg-white/5 dark:text-slate-400">{tag}</span>)}
                                     </div>
                                     <div className="flex items-center gap-1">
-                                        <a href={project.github} target="_blank" rel="noopener noreferrer" aria-label={t("viewSource", { title })} className="project-icon-link" title={t("viewSource", { title })}>
-                                            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                                                <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.02c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
-                                            </svg>
-                                        </a>
                                         <a href={project.href} target="_blank" rel="noopener noreferrer" aria-label={t("visitProject", { title })} className="project-icon-link" title={t("visitProject", { title })}>
                                             <Globe aria-hidden="true" className="h-5 w-5" />
                                         </a>
