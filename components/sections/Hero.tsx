@@ -79,14 +79,14 @@ export function Hero() {
                             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                         </a>
 
-                        <a
-                            href="/docs/cv-muhammad-naufal-arif.pdf"
-                            download="CV-Muhammad-Naufal-Arif.pdf"
+                        <button
+                            type="button"
+                            disabled
                             className="apple-glass group inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold text-slate-800 transition-colors hover:bg-black/5 apple-active-scale md:text-base dark:text-slate-200 dark:hover:bg-white/10"
                         >
                             <Download className="h-4 w-4 text-slate-500 transition-transform group-hover:-translate-y-0.5 dark:text-slate-400" />
                             {t("btnDownload")}
-                        </a>
+                        </button>
                     </div>
                 </motion.div>
             </div>

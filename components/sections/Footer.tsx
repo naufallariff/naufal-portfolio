@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { useTranslations } from "next-intl";
-import { Mail, Check, ArrowUpRight } from "lucide-react";
+import { Mail, ArrowUpRight } from "lucide-react";
 
 const EMAIL = "naufalarif09@gmail.com";
 const LINKEDIN = "https://www.linkedin.com/in/muhammadnaufalarif/";
@@ -21,27 +21,12 @@ const clock = new Intl.DateTimeFormat("en-GB", {
 export function Footer() {
     const t = useTranslations("Footer");
     const reduce = useReducedMotion();
-    const [copied, setCopied] = useState(false);
     const [time, setTime] = useState("");
-    const resetRef = useRef(0);
 
     useEffect(() => {
         const id = window.setInterval(() => setTime(clock.format(new Date())), 1000);
         return () => window.clearInterval(id);
     }, []);
-
-    useEffect(() => () => window.clearTimeout(resetRef.current), []);
-
-    const copyEmail = async () => {
-        try {
-            await navigator.clipboard.writeText(EMAIL);
-        } catch {
-            return;
-        }
-        setCopied(true);
-        window.clearTimeout(resetRef.current);
-        resetRef.current = window.setTimeout(() => setCopied(false), 2000);
-    };
 
     return (
         <footer id="contact" className="relative z-10 mx-auto w-full max-w-5xl px-6 pb-12 pt-20 md:px-8 md:pb-16 md:pt-28">
@@ -69,24 +54,14 @@ export function Footer() {
                 </h2>
 
                 <div className="mt-10 flex w-full flex-col items-center justify-center gap-4 sm:flex-row">
-                    <button
-                        type="button"
-                        onClick={copyEmail}
+                    <a
+                        href={`mailto:${EMAIL}`}
                         className="group inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-slate-900 px-8 py-4 font-semibold text-white shadow-lg shadow-slate-900/20 transition-opacity hover:opacity-90 apple-active-scale sm:w-auto dark:bg-white dark:text-slate-900"
                     >
-                        {copied ? (
-                            <>
-                                <Check className="h-5 w-5 text-emerald-500" />
-                                <span>{t("copied")}</span>
-                            </>
-                        ) : (
-                            <>
-                                <Mail className="h-5 w-5" />
-                                <span>{t("emailText")}</span>
-                                <ArrowUpRight className="h-4 w-4 opacity-70 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                            </>
-                        )}
-                    </button>
+                        <Mail className="h-5 w-5" />
+                        <span>{t("emailText")}</span>
+                        <ArrowUpRight className="h-4 w-4 opacity-70" />
+                    </a>
 
                     <div className="flex gap-3">
                         <a
@@ -115,6 +90,10 @@ export function Footer() {
                         </a>
                     </div>
                 </div>
+
+                <a href="https://naufallariff.github.io/fyuraa-studio/" target="_blank" rel="noopener noreferrer" className="mt-8 inline-flex items-center gap-1.5 text-sm text-slate-500 transition-colors hover:text-apple-electric dark:text-slate-400">
+                    {t("studioText")} <ArrowUpRight className="h-3.5 w-3.5" />
+                </a>
 
                 <p className="mt-16 text-xs font-medium tracking-wide text-slate-500 md:text-sm dark:text-slate-400">
                     {t("rights")}

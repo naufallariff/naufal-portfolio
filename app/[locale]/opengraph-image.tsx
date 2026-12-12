@@ -19,7 +19,7 @@ export default function OpengraphImage() {
                 }}
             >
                 <div style={{ fontSize: 28, fontWeight: 600, color: "#3b82f6", letterSpacing: 3 }}>
-                    QUALITY ASSURANCE
+                    DATA ANNOTATION & WEB DEVELOPMENT
                 </div>
                 <div style={{ fontSize: 96, fontWeight: 700, marginTop: 24, lineHeight: 1.05 }}>
                     Muhammad Naufal Arif

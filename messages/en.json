@@ -1,7 +1,7 @@
 {
     "Meta": {
         "title": "Muhammad Naufal Arif",
-        "description": "Portfolio of Muhammad Naufal Arif, a Quality Assurance specialist working on data and web systems."
+        "description": "Muhammad Naufal Arif: data annotation, data QA and selected web projects."
     },
     "Navigation": {
         "home": "Home",
@@ -17,17 +17,17 @@
     "Hero": {
         "badge": "Open to new opportunities",
         "name": "Muhammad Naufal Arif",
-        "role": "Quality Assurance",
-        "about": "I work on quality assurance for AI training data and web systems. I started by auditing datasets and labeling 3D point clouds, then moved into building web applications. I pay attention to the details most people skip, because that is usually where problems start.",
+        "role": "Data annotation & web development",
+        "about": "I am an Information Systems graduate based in Tangerang. From February to September 2026, I worked on 4D annotation, 3D point cloud labeling and data QA. I also build websites and applications, including tools used by Uwais Telur.",
         "btnExplore": "View experience",
-        "btnDownload": "Download resume"
+        "btnDownload": "Updated resume in preparation"
     },
     "Metrics": {
         "items": {
             "qa": {
                 "title": "Specialization",
-                "value": "Quality Assurance",
-                "description": "Checking data before it is used. From annotation to audit, I make sure the result is correct, consistent, and can be trusted."
+                "value": "Data QA",
+                "description": "Checking object labels, boundaries and tracking IDs against annotation guidelines."
             },
             "web": {
                 "title": "Web Development",
@@ -36,8 +36,8 @@
             },
             "gpa": {
                 "title": "Education",
-                "value": "GPA 3.82",
-                "description": "Information Systems graduate, STT Terpadu Nurul Fikri."
+                "value": "GPA 3.82/4.00",
+                "description": "Information Systems, STT Terpadu Nurul Fikri. Graduated September 2025."
             }
         }
     },
@@ -46,34 +46,34 @@
         "sectionTitle": "Work Experience",
         "jobs": [
             {
-                "role": "QA Specialist - Semantic OCC",
+                "role": "Application & website developer",
+                "company": "Uwais Telur",
+                "period": "Dec 2026",
+                "description": "Completed and handed over the second stage: a desktop POS built with Tauri, Rust, React and SQLite, a business landing page, and a release website. These serve Uwais Telur. An earlier Node.js prototype was part of my academic work."
+            },
+            {
+                "role": "Data QA Specialist - Semantic OCC",
                 "company": "PT Daligent Solusi Indonesia (KUPU)",
-                "period": "May 2026 - Present",
-                "description": "I am the final check on a Tier-1 autonomous driving dataset. Most of my time goes into auditing 3D LiDAR point clouds and making sure object boundaries are accurate. The work taught me that a model can only be as good as the data it learns from."
+                "period": "May 2026 - Sep 2026",
+                "description": "I reviewed labeled 3D LiDAR point clouds, checked object categories and boundaries, and gave annotators feedback on errors against the project guidelines."
             },
             {
                 "role": "Data Annotator - Semantic OCC",
                 "company": "PT Daligent Solusi Indonesia (KUPU)",
                 "period": "Mar 2026 - May 2026",
-                "description": "I labeled 3D point clouds into more than 40 object categories and checked that spatial boundaries did not overlap. This was the groundwork for the QA role that followed."
+                "description": "I labeled objects in 3D LiDAR point clouds and checked boundaries to keep points from different categories separate."
             },
             {
                 "role": "Data Annotator - 4D Traffic Sign",
                 "company": "PT Daligent Solusi Indonesia (KUPU)",
                 "period": "Feb 2026 - Mar 2026",
-                "description": "My first role in AI data. I tracked dynamic objects and traffic signs across 4D spatio-temporal datasets. Object IDs had to stay consistent from frame to frame, so small mistakes mattered."
+                "description": "I annotated traffic signs and dynamic objects with bounding boxes across frames, keeping object IDs consistent."
             },
             {
                 "role": "Internal Audit Administrator",
                 "company": "PT Panca Mitra Prima Sejahtera",
                 "period": "Nov 2025 - Jan 2026",
                 "description": "Before moving into tech, I worked in operations. I checked company documents against records and monitored stock movement across branches. It trained me to spot discrepancies early."
-            },
-            {
-                "role": "Software Developer",
-                "company": "Uwais Telur Distributor",
-                "period": "Dec 2024 - May 2025",
-                "description": "I built a point-of-sale system from scratch for a local egg distributor, using Node.js and SQLite. It was my first time turning messy business requirements into a tool people use every day."
             },
             {
                 "role": "Instructor and Academic Administrator",
@@ -95,83 +95,44 @@
         "filterUIUX": "UI/UX",
         "filterData": "Data & Systems",
         "projects": {
-            "lidar": {
-                "title": "3D LiDAR Spatial QA",
-                "category": "AI Data QA",
-                "desc": "I audited and annotated 3D point clouds for autonomous driving datasets. Keeping spatial boundaries strict meant catching small errors before they reached the training data.",
-                "tags": [
-                    "3D LiDAR",
-                    "Semantic OCC",
-                    "Data QA"
-                ]
-            },
-            "dialectica": {
-                "title": "Dialectica",
-                "category": "Web Engineering",
-                "desc": "A digital library built with Next.js. Users can ask questions about the books they read, powered by the Gemini API. The hardest part was keeping the AI's answers relevant over long conversations.",
-                "tags": [
-                    "Next.js",
-                    "TypeScript",
-                    "Gemini API"
-                ]
-            },
-            "ecommerce": {
-                "title": "E-commerce Product Catalog",
-                "category": "Web Engineering",
-                "desc": "A freelance project where I helped build a product management system. We used Laravel 12 and Livewire to keep the interface reactive without writing much custom JavaScript.",
-                "tags": [
-                    "Laravel",
-                    "Livewire",
-                    "MySQL"
-                ]
-            },
             "uwais": {
-                "title": "Uwais Point of Sale",
-                "category": "Data & Systems",
-                "desc": "The first enterprise tool I designed and built. It handles invoicing and inventory tracking. Keeping queries fast on a local SQLite database was the main challenge.",
+                "title": "Uwais Telur desktop POS",
+                "category": "Uwais Telur project",
+                "desc": "Delivered December 2026. An offline desktop app for sales, purchases and inventory, built with Tauri, Rust, React and SQLite. Screenshots show desktop v2.0.0 with synthetic demo data.",
                 "tags": [
-                    "Node.js",
-                    "Express",
+                    "Tauri",
+                    "Rust",
+                    "React",
                     "SQLite"
                 ]
             },
-            "kostku": {
-                "title": "Kostku Property Finder",
-                "category": "UI/UX & Web",
-                "desc": "I worked as the project manager on this one. We built a property search interface with React.js. It showed me how Agile cycles work in practice, and why talking with designers matters as much as writing code.",
+            "uwaisWebsite": {
+                "title": "Uwais Telur website",
+                "category": "Business website",
+                "desc": "A bilingual landing page and egg catalog with WhatsApp inquiries and a map. Delivered December 2026 alongside the desktop POS and release website.",
                 "tags": [
-                    "React.js",
-                    "Agile",
-                    "UI/UX"
-                ]
-            },
-            "forum": {
-                "title": "Discussion Forum API",
-                "category": "Web Engineering",
-                "desc": "A backend project. I wrote a REST API for a discussion forum with user authentication and nested comments.",
-                "tags": [
-                    "Node.js",
-                    "Express",
-                    "REST"
-                ]
-            },
-            "rental": {
-                "title": "Car Rental System",
-                "category": "Web Engineering",
-                "desc": "A database-driven application for managing rental periods and user sessions, built with CodeIgniter.",
-                "tags": [
-                    "PHP",
-                    "CodeIgniter",
-                    "MySQL"
+                    "HTML",
+                    "CSS",
+                    "JavaScript"
                 ]
             }
-        }
+        },
+        "releaseLink": "View releases",
+        "siteLink": "Visit website",
+        "sourceLink": "View project source",
+        "screens": {
+            "dashboard": "Dashboard",
+            "dark": "Dark mode",
+            "receipt": "Receipt designer",
+            "website": "Business website"
+        },
+        "fullImage": "Open full screenshot"
     },
     "Stack": {
         "sectionTag": "Tools",
         "sectionTitle": "Tools I Use",
         "ai": {
-            "title": "Data Infrastructure",
+            "title": "Data annotation & QA",
             "desc": "3D LiDAR mapping, semantic segmentation, bounding box tracking, and data quality audits."
         },
         "web": {
@@ -184,25 +145,26 @@
         },
         "cert": {
             "title": "Workflow",
-            "desc": "Agile, quick prototyping, and reading documentation carefully."
+            "desc": "Following guidelines, documenting findings and giving clear feedback. English: B1–B2."
         }
     },
     "Certifications": {
         "sectionTag": "Learning",
         "sectionTitle": "Certifications",
         "items": {
-            "ibm": "Code Generation with IBM Granite — IBM SkillsBuild",
-            "gamelab": "Backend Developer Bootcamp — Gamelab Indonesia",
-            "infinite": "Web Development Study — Infinite Learning"
+            "ibm": "Code Generation with IBM Granite - IBM SkillsBuild",
+            "gamelab": "Backend Developer Bootcamp - Gamelab Indonesia",
+            "infinite": "Web Development Study - Infinite Learning"
         },
         "issued": "Issued"
     },
     "Footer": {
-        "headline": "If you have a problem worth solving, or a project that needs careful checking, get in touch.",
+        "headline": "Get in touch by email.",
         "emailText": "Send an email",
         "rights": "© 2026 Muhammad Naufal Arif. All rights reserved.",
-        "location": "Jakarta, Indonesia",
-        "copied": "Copied to clipboard"
+        "location": "Tangerang, Indonesia",
+        "copied": "Copied to clipboard",
+        "studioText": "More project work at Fyuraa Studio"
     },
     "NotFound": {
         "title": "Page not found",

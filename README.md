@@ -1,9 +1,9 @@
 # ⚡️ Personal Portfolio — Muhammad Naufal Arif
 
-[![Next.js](https://img.shields.io/badge/Next.js-15-black?style=for-the-badge&logo=next.js&logoColor=white)](https://nextjs.org/)
+[![Next.js](https://img.shields.io/badge/Next.js-16.4.5-black?style=for-the-badge&logo=next.js&logoColor=white)](https://nextjs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
-[![Framer Motion](https://img.shields.io/badge/Framer_Motion-11-0055FF?style=for-the-badge&logo=framer&logoColor=white)](https://www.framer.com/motion/)
+[![Framer Motion](https://img.shields.io/badge/Framer_Motion-14-0055FF?style=for-the-badge&logo=framer&logoColor=white)](https://www.framer.com/motion/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
 
 A high-performance, fluid, and responsive personal portfolio web application designed with **Apple-inspired UI/UX principles**, hardware-accelerated ambient animations, and multi-language support.
@@ -68,7 +68,7 @@ naufal-portfolio/
 
 Ensure you have the following installed locally:
 
-* **Node.js:** `>= 18.18.0` (Recommended Node 20 LTS or higher)
+* **Node.js:** `>= 20.9.0` (Use a supported Node.js release)
 * **Package Manager:** `pnpm` / `npm` / `yarn`
 
 ### Installation
@@ -127,4 +127,8 @@ This project is open-source under the terms of the [MIT License](https://www.goo
 * **Author:** Muhammad Naufal Arif
 * **LinkedIn:** [linkedin.com/in/muhammadnaufalarif](https://www.linkedin.com/in/muhammadnaufalarif/)
 * **Instagram:** [@naufalariff_09](https://www.google.com/search?q=https://www.instagram.com/naufalariff_09/)
-* **Location:** Jakarta, Indonesia
+* **Location:** Tangerang, Indonesia
+
+## Content and release checks
+
+See [release notes](RELEASE_NOTES.md) for the current content and asset scope. Run `npm test`, `npm run lint`, `npx tsc --noEmit`, and `npm run build` before release.

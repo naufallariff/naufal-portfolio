@@ -50,8 +50,8 @@ const personJsonLd = {
   name: NAME,
   alternateName: ["Naufal Arif", "M. Naufal Arif"],
   url: SITE_URL,
-  jobTitle: "Quality Assurance Specialist",
-  knowsAbout: ["Quality Assurance", "Data QA", "AI Data Annotation", "Next.js", "Web Development"],
+  jobTitle: "Data Annotation and Data QA",
+  knowsAbout: ["Data Annotation", "Data QA", "AI Data Annotation", "Next.js", "Web Development"],
   sameAs: [
     "https://www.linkedin.com/in/muhammadnaufalarif/",
     "https://github.com/naufallariff",

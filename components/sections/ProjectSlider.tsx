@@ -8,22 +8,23 @@ import { ArrowLeft, ArrowRight, ExternalLink } from "lucide-react";
 import { SectionHeader } from "../ui/SectionHeader";
 
 type Category = "all" | "ai" | "web" | "uiux" | "data";
-type Project = { id: string; category: Exclude<Category, "all">; image: string };
+type Project = { id: string; category: Exclude<Category, "all">; images: { src: string; label: string }[]; href: string; linkKey: string };
 
 // Gambar harus ada di public/images/projects/ dengan nama yang sama persis.
 const PROJECTS: Project[] = [
-    { id: "lidar", category: "ai", image: "/images/projects/semantic-occ.jpg" },
-    { id: "dialectica", category: "web", image: "/images/projects/dialectica-app.jpg" },
-    { id: "ecommerce", category: "web", image: "/images/projects/ecommerce-laravel.jpg" },
-    { id: "uwais", category: "data", image: "/images/projects/uwais-telur.jpg" },
-    { id: "kostku", category: "uiux", image: "/images/projects/kostku-ui.jpg" },
+    { id: "uwais", category: "data", images: [
+        { src: "/images/projects/uwais-dashboard-light.png", label: "dashboard" },
+        { src: "/images/projects/uwais-dashboard-dark.png", label: "dark" },
+        { src: "/images/projects/uwais-receipt-designer.png", label: "receipt" },
+    ], href: "https://naufallariff.github.io/uwais-telur-releases/", linkKey: "releaseLink" },
+    { id: "uwaisWebsite", category: "web", images: [
+        { src: "/images/projects/uwais-website-live.png", label: "website" },
+    ], href: "https://uwais-telur-website.pages.dev/", linkKey: "siteLink" },
 ];
 
 const FILTERS: { id: Category; labelKey: string }[] = [
     { id: "all", labelKey: "filterAll" },
-    { id: "ai", labelKey: "filterAI" },
     { id: "web", labelKey: "filterWeb" },
-    { id: "uiux", labelKey: "filterUIUX" },
     { id: "data", labelKey: "filterData" },
 ];
 
@@ -36,6 +37,7 @@ export function ProjectSlider() {
     const trackRef = useRef<HTMLDivElement>(null);
     const x = useMotionValue(0);
 
+    const [screens, setScreens] = useState<Record<string, number>>({});
     const [filter, setFilter] = useState<Category>("all");
     const [constraints, setConstraints] = useState({ left: 0, right: 0 });
     const [dragging, setDragging] = useState(false);
@@ -128,6 +130,7 @@ export function ProjectSlider() {
                 >
                     <AnimatePresence mode="popLayout">
                         {items.map((p) => {
+                            const screen = p.images[screens[p.id] ?? 0];
                             const title = t(`projects.${p.id}.title`);
                             const tags = t.raw(`projects.${p.id}.tags`) as string[];
 
@@ -143,13 +146,24 @@ export function ProjectSlider() {
                                 >
                                     <div className="relative aspect-video w-full overflow-hidden bg-slate-200 dark:bg-slate-800">
                                         <Image
-                                            src={p.image}
-                                            alt={title}
+                                            src={screen.src}
+                                            alt={`${title}: ${t(`screens.${screen.label}`)}`}
                                             fill
                                             draggable={false}
                                             sizes="(max-width: 768px) 85vw, 480px"
                                             className="object-cover transition-transform duration-700 ease-apple group-hover:scale-105"
                                         />
+                                    </div>
+
+                                    <div className="flex flex-wrap items-center gap-2 px-7 pt-4 md:px-8">
+                                        {p.images.length > 1 && p.images.map((shot, index) => (
+                                            <button key={shot.src} type="button" aria-pressed={(screens[p.id] ?? 0) === index}
+                                                onClick={() => setScreens((current) => ({ ...current, [p.id]: index }))}
+                                                className="apple-glass rounded-full px-3 py-1.5 text-xs font-medium text-slate-600 aria-pressed:text-apple-electric dark:text-slate-300">
+                                                {t(`screens.${shot.label}`)}
+                                            </button>
+                                        ))}
+                                        <a href={screen.src} target="_blank" rel="noopener noreferrer" className="text-xs text-apple-electric">{t("fullImage")}</a>
                                     </div>
 
                                     <div className="flex flex-1 flex-col justify-between gap-6 p-7 md:p-8">
@@ -177,10 +191,10 @@ export function ProjectSlider() {
                                                 ))}
                                             </div>
 
-                                            <span className="flex items-center gap-1.5 text-xs font-bold text-slate-900 transition-colors group-hover:text-apple-electric dark:text-white">
-                                                {t("explore")}
+                                            <a href={p.href} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-xs font-bold text-slate-900 transition-colors group-hover:text-apple-electric dark:text-white">
+                                                {t(p.linkKey)}
                                                 <ExternalLink className="h-3.5 w-3.5" />
-                                            </span>
+                                            </a>
                                         </div>
                                     </div>
                                 </motion.article>
