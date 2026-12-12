@@ -124,9 +124,20 @@
             "dashboard": "Dasbor",
             "dark": "Mode gelap",
             "receipt": "Desain nota",
-            "website": "Situs usaha"
+            "website": "Situs usaha",
+            "products": "Katalog produk",
+            "about": "Tentang usaha"
         },
-        "fullImage": "Buka screenshot penuh"
+        "fullImage": "Buka screenshot penuh",
+        "slideshow": "Screenshot {title}",
+        "swipeImages": "Geser atau gunakan tombol panah untuk melihat screenshot",
+        "showImage": "Tampilkan screenshot {number}",
+        "pauseSlides": "Jeda slideshow",
+        "playSlides": "Putar slideshow",
+        "viewSource": "Lihat {title} di GitHub",
+        "visitProject": "Buka {title}",
+        "previousProject": "Proyek sebelumnya",
+        "nextProject": "Proyek berikutnya"
     },
     "Stack": {
         "sectionTag": "Alat",

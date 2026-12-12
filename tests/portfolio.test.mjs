@@ -19,7 +19,7 @@ assert.ok(!existsSync('public/docs/cv-muhammad-naufal-arif.pdf'));
 assert.ok(existsSync('app/[locale]/opengraph-image.tsx'));
 const gallery = readFileSync('components/sections/ProjectSlider.tsx', 'utf8');
 const assets = [...gallery.matchAll(/src: "(\/images\/projects\/[^\"]+)"/g)];
-assert.equal(assets.length, 4);
+assert.equal(assets.length, 6);
 for (const [, asset] of assets) assert.ok(existsSync(`public${asset}`), asset);
 assert.match(readFileSync('app/[locale]/page.tsx', 'utf8'), /^\s*<ProjectSlider \/>/m);
 console.log('Bilingual portfolio and public asset checks passed');

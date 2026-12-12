@@ -124,9 +124,20 @@
             "dashboard": "Dashboard",
             "dark": "Dark mode",
             "receipt": "Receipt designer",
-            "website": "Business website"
+            "website": "Business website",
+            "products": "Product catalog",
+            "about": "About the business"
         },
-        "fullImage": "Open full screenshot"
+        "fullImage": "Open full screenshot",
+        "slideshow": "{title} screenshots",
+        "swipeImages": "Swipe or use arrow keys to browse screenshots",
+        "showImage": "Show screenshot {number}",
+        "pauseSlides": "Pause slideshow",
+        "playSlides": "Play slideshow",
+        "viewSource": "View {title} on GitHub",
+        "visitProject": "Visit {title}",
+        "previousProject": "Previous project",
+        "nextProject": "Next project"
     },
     "Stack": {
         "sectionTag": "Tools",

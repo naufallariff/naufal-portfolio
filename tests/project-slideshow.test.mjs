@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {readFileSync,existsSync} from 'node:fs';
+const gallery=readFileSync('components/sections/ProjectSlider.tsx','utf8');
+assert.ok(!gallery.includes('drag="x"'));
+assert.ok(!gallery.includes('motion.article'));
+assert.ok(!gallery.includes('projects.${p.id}.category'));
+assert.ok(!gallery.includes('t("fullImage")'));
+assert.ok(gallery.includes('https://github.com/naufallariff/uwais-telur-releases'));
+assert.ok(gallery.includes('https://github.com/naufallariff/uwais-telur-website'));
+assert.ok(existsSync('components/ui/ProjectSlideshow.tsx'));
+const slides=readFileSync('components/ui/ProjectSlideshow.tsx','utf8');
+for(const key of ['IntersectionObserver','visibilitychange','prefers-reduced-motion','scrollTo','pointerType','aria-pressed']) assert.ok(slides.includes(key),key);
+console.log('Project slideshow interaction and compositing contract passed');

@@ -37,7 +37,7 @@ export function Hero() {
                         <div className="apple-glass apple-active-scale relative h-full w-full rounded-5xl p-2.5">
                             <div className="relative h-full w-full overflow-hidden rounded-[2.1rem] bg-slate-200 dark:bg-slate-800">
                                 <Image
-                                    src="/images/profile/profile1.jpeg"
+                                    src="/images/profile/profile1.webp"
                                     alt={t("name")}
                                     fill
                                     priority

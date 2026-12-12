@@ -86,6 +86,43 @@
 
 @layer utilities {
 
+  /* Stable surfaces: no backdrop blur, masks or animated shadows on moving cards. */
+  .project-surface {
+    background: linear-gradient(155deg, #ffffff, #f1f5f9);
+    border: 1px solid #e2e8f0;
+    box-shadow: inset 0 1px 0 #ffffff;
+  }
+  .dark .project-surface {
+    background: linear-gradient(155deg, #111b31, #0b1423);
+    border-color: #293449;
+    box-shadow: inset 0 1px 0 #ffffff08;
+  }
+  .project-scroll {
+    overflow-x: auto;
+    scrollbar-width: none;
+    scroll-snap-type: x mandatory;
+    cursor: grab;
+    user-select: none;
+  }
+  .project-scroll::-webkit-scrollbar { display: none; }
+  .project-scroll[data-dragging] { scroll-snap-type: none; cursor: grabbing; }
+  .project-card-track { scroll-padding-inline: 1.5rem; }
+  .project-slideshow { contain: paint; }
+  .project-image-track { display: flex; overscroll-behavior-x: contain; }
+  .project-icon-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    color: #475569;
+    border-radius: 999px;
+  }
+  .dark .project-icon-link { color: #cbd5e1; }
+  .project-icon-link:hover { color: var(--color-apple-electric); }
+  .project-icon-link:focus-visible { outline: 2px solid var(--color-apple-electric); outline-offset: 2px; }
+  .project-scroll:focus-visible { outline: 2px solid var(--color-apple-electric); outline-offset: -2px; }
+
   /* Liquid glass: isi gradasi, pantulan tepi atas, dan border gradasi lewat ::before */
   .apple-glass {
     position: relative;
