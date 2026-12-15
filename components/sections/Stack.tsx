@@ -75,11 +75,11 @@ export function Stack() {
                                     <motion.span
                                         layoutId="stack-active-tab"
                                         transition={reduce ? { duration: 0 } : SPRING_TAB}
-                                        className="absolute inset-0 -z-10 rounded-full bg-black/[0.07] shadow-[inset_0_1px_0_rgba(255,255,255,0.7)] dark:bg-white/[0.14] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]"
+                                        className="absolute inset-0 z-0 rounded-full border border-[var(--hairline-strong)] bg-[var(--bg-elevated)] shadow-sm"
                                     />
                                 )}
-                                <Icon className="h-3.5 w-3.5" strokeWidth={1.85} />
-                                <span>{t(`${id}.short`)}</span>
+                                <Icon className="relative z-10 h-3.5 w-3.5" strokeWidth={1.85} />
+                                <span className="relative z-10">{t(`${id}.short`)}</span>
                             </button>
                         );
                     })}

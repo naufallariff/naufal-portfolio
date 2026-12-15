@@ -54,6 +54,8 @@ export function NavBar() {
     // Track geometry of desktop nav items for the draggable liquid water-droplet pill
     const trackRef = useRef<HTMLDivElement>(null);
     const itemRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
+    // Prevents IntersectionObserver from yanking the droplet backward during smooth scroll
+    const scrollLockUntilRef = useRef(0);
 
     const rawX = useMotionValue(0);
     const rawW = useMotionValue(76);
@@ -117,7 +119,7 @@ export function NavBar() {
 
         const observer = new IntersectionObserver(
             (entries) => {
-                if (dragging) return;
+                if (dragging || performance.now() < scrollLockUntilRef.current) return;
                 const visible = entries
                     .filter((entry) => entry.isIntersecting)
                     .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
@@ -187,6 +189,8 @@ export function NavBar() {
         rawScaleY.set(1);
 
         const closest = findClosestItem(e.clientX);
+        // Lock observer immediately BEFORE smooth scroll starts so the droplet stays magnetically on target
+        scrollLockUntilRef.current = performance.now() + 950;
         setActiveId(closest);
         snapDropletTo(closest, true);
 
@@ -294,7 +298,9 @@ export function NavBar() {
                                         e.preventDefault();
                                         return;
                                     }
+                                    scrollLockUntilRef.current = performance.now() + 950;
                                     setActiveId(item.id);
+                                    snapDropletTo(item.id, true);
                                 }}
                                 className={`relative z-10 rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors duration-150 ${
                                     active

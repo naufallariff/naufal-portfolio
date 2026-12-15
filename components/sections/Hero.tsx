@@ -100,7 +100,7 @@ export function Hero() {
             onPointerLeave={onPointerLeave}
             className="relative flex min-h-[100svh] w-full items-center justify-center overflow-hidden px-6 pb-16 pt-28 md:px-8 md:pb-20 md:pt-32"
         >
-            {/* Layer 0: Dual-tone optical field matching the portrait's warm rim light */}
+            {/* Layer 0: Subtle accent aura over ShelfUI dot-matrix canvas */}
             <motion.div
                 aria-hidden
                 style={reduce ? undefined : { x: bgOrbX, y: bgOrbScroll }}
@@ -108,24 +108,16 @@ export function Hero() {
             >
                 <motion.div
                     style={reduce ? undefined : { y: bgOrbY }}
-                    className="absolute right-[6%] top-[12%] h-[48vw] max-h-[600px] w-[48vw] max-w-[600px] rounded-full opacity-85"
+                    className="absolute right-[8%] top-[14%] h-[42vw] max-h-[520px] w-[42vw] max-w-[520px] rounded-full opacity-75"
                 >
                     <div
                         className="h-full w-full rounded-full"
                         style={{
                             background:
-                                "radial-gradient(circle at 46% 48%, rgba(245, 158, 11, 0.24) 0%, rgba(59, 130, 246, 0.14) 44%, transparent 72%)",
+                                "radial-gradient(circle at 48% 50%, color-mix(in srgb, var(--accent) 16%, transparent) 0%, color-mix(in srgb, var(--emerald) 8%, transparent) 46%, transparent 72%)",
                         }}
                     />
                 </motion.div>
-
-                <div
-                    className="absolute left-[4%] top-[22%] h-[38vw] max-h-[460px] w-[38vw] max-w-[460px] rounded-full opacity-70"
-                    style={{
-                        background:
-                            "radial-gradient(circle at center, rgba(59, 130, 246, 0.2) 0%, transparent 68%)",
-                    }}
-                />
             </motion.div>
 
             {/* Layer 1: Subtle translucent display watermark */}

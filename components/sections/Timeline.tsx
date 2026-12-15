@@ -57,23 +57,23 @@ export function Timeline() {
                                 className={`liquid-press relative flex min-w-[220px] shrink-0 flex-col items-start rounded-2xl px-4 py-3.5 text-left lg:min-w-0 lg:w-full ${
                                     active
                                         ? "text-slate-900 dark:text-white"
-                                        : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+                                        : "text-slate-600 hover:bg-black/[0.03] hover:text-slate-900 dark:text-slate-400 dark:hover:bg-white/[0.04] dark:hover:text-white"
                                 }`}
                             >
                                 {active && (
                                     <motion.span
                                         layoutId="exp-active-pill"
                                         transition={reduce ? { duration: 0 } : SPRING_PILL}
-                                        className="liquid-glass absolute inset-0 -z-10 rounded-2xl"
+                                        className="absolute inset-0 z-0 rounded-2xl border border-[var(--hairline-strong)] bg-[var(--bg-elevated)] shadow-[var(--glass-shadow)]"
                                     />
                                 )}
-                                <span className="text-[11px] font-medium tabular-nums text-apple-electric dark:text-apple-azure">
+                                <span className="relative z-10 text-[11px] font-semibold tabular-nums text-apple-electric dark:text-apple-azure">
                                     {job.period}
                                 </span>
-                                <span className="mt-0.5 line-clamp-1 text-sm font-semibold tracking-[-0.015em]">
+                                <span className="relative z-10 mt-0.5 line-clamp-1 text-sm font-semibold tracking-[-0.015em]">
                                     {job.role}
                                 </span>
-                                <span className="mt-0.5 line-clamp-1 text-xs opacity-75">
+                                <span className="relative z-10 mt-0.5 line-clamp-1 text-xs opacity-75">
                                     {job.company}
                                 </span>
                             </button>

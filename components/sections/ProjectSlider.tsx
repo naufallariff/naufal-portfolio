@@ -64,10 +64,10 @@ export function ProjectSlider() {
                                         <motion.span
                                             layoutId="gallery-filter-pill"
                                             transition={reduce ? { duration: 0 } : { type: "spring", duration: 0.4, bounce: 0 }}
-                                            className="absolute inset-0 -z-10 rounded-full bg-black/[0.07] shadow-[inset_0_1px_0_rgba(255,255,255,0.6)] dark:bg-white/[0.14] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.18)]"
+                                            className="absolute inset-0 z-0 rounded-full border border-[var(--hairline-strong)] bg-[var(--bg-elevated)] shadow-sm"
                                         />
                                     )}
-                                    {t(item.labelKey)}
+                                    <span className="relative z-10">{t(item.labelKey)}</span>
                                 </button>
                             );
                         })}
