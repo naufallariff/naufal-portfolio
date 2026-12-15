@@ -20,7 +20,7 @@ import {
 import { useTheme } from "next-themes";
 import { usePathname, useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { Moon, Sun, Globe, Menu, X, ArrowUpRight } from "lucide-react";
+import { Moon, Sun, Globe, Menu, X } from "lucide-react";
 import { BrandMark } from "./BrandMark";
 
 const NAV_ITEMS = [
@@ -30,8 +30,6 @@ const NAV_ITEMS = [
     { id: "certs", href: "#certifications" },
     { id: "contact", href: "#contact" },
 ] as const;
-
-const SHELFUI_URL = "https://shelfui.pages.dev";
 
 const ICON_BTN =
     "liquid-press relative flex h-9 w-9 items-center justify-center rounded-full text-slate-700 hover:bg-black/5 dark:text-slate-300 dark:hover:bg-white/10";
@@ -332,18 +330,8 @@ export function NavBar() {
                     })}
                 </div>
 
-                {/* Controls + flagship ShelfUI link */}
+                {/* Controls */}
                 <div className="flex items-center gap-1">
-                    <a
-                        href={SHELFUI_URL}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="liquid-press hidden items-center gap-1 rounded-full border border-apple-electric/25 bg-apple-electric/10 px-3 py-1.5 text-xs font-semibold text-apple-electric hover:bg-apple-electric/16 sm:inline-flex dark:border-apple-azure/25 dark:bg-apple-azure/12 dark:text-apple-azure"
-                    >
-                        <span>ShelfUI</span>
-                        <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2} />
-                    </a>
-
                     <button
                         type="button"
                         onClick={switchLanguage}
@@ -426,18 +414,6 @@ export function NavBar() {
                                     </li>
                                 );
                             })}
-                            <li>
-                                <a
-                                    href={SHELFUI_URL}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    onClick={() => setIsOpen(false)}
-                                    className="liquid-press mt-1 flex items-center justify-between rounded-2xl bg-apple-electric/10 px-4 py-3 text-sm font-semibold text-apple-electric dark:bg-apple-azure/12 dark:text-apple-azure"
-                                >
-                                    <span>ShelfUI</span>
-                                    <ArrowUpRight className="h-4 w-4" strokeWidth={2} />
-                                </a>
-                            </li>
                         </ul>
                     </motion.div>
                 )}

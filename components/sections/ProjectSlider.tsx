@@ -76,7 +76,7 @@ export function ProjectSlider() {
     };
 
     return (
-        <section id="gallery" className="relative z-10 w-full scroll-mt-28 pt-24 md:pt-32">
+        <section id="gallery" className="relative z-10 w-full scroll-mt-24 pt-14 md:pt-20">
             <div className="mx-auto max-w-6xl px-6 md:px-8">
                 <SectionHeader tag={t("sectionTag")} title={t("sectionTitle")} />
                 <div className="-mt-4 mb-10 flex justify-center">

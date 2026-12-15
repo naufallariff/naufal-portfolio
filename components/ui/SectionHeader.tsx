@@ -10,7 +10,7 @@ export function SectionHeader({ tag, title, subtitle, align = "center" }: Props)
 
     return (
         <header
-            className={`mb-10 flex flex-col gap-3 md:mb-12 ${center ? "items-center text-center" : "items-start text-left"}`}
+            className={`mb-7 flex flex-col gap-2.5 md:mb-9 ${center ? "items-center text-center" : "items-start text-left"}`}
         >
             <span className="liquid-pill inline-flex items-center rounded-full px-3.5 py-1 text-xs font-medium text-apple-electric dark:text-apple-azure">
                 {tag}

@@ -26,7 +26,7 @@ export function Certifications() {
     const [spread, setSpread] = useState(false);
 
     return (
-        <section id="certifications" className="relative z-10 mx-auto w-full max-w-5xl scroll-mt-28 px-6 pt-24 md:px-8 md:pt-32">
+        <section id="certifications" className="relative z-10 mx-auto w-full max-w-5xl scroll-mt-24 px-6 pt-14 md:px-8 md:pt-20">
             <SectionHeader tag={t("sectionTag")} title={t("sectionTitle")} />
 
             {/* Mobile/tablet toggle or explicit desktop click cue */}

@@ -100,7 +100,7 @@ export function Hero() {
             id="home"
             onPointerMove={onPointerMove}
             onPointerLeave={onPointerLeave}
-            className="relative flex min-h-[100svh] w-full items-center justify-center overflow-hidden px-6 pb-16 pt-28 md:px-8 md:pb-20 md:pt-32"
+            className="relative flex min-h-[86svh] w-full items-center justify-center overflow-hidden px-6 pb-8 pt-24 md:px-8 md:pb-10 md:pt-28"
         >
             {/* Layer 0: Subtle accent aura over ShelfUI dot-matrix canvas */}
             <motion.div
