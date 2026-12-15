@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { useTranslations } from "next-intl";
 import { Mail, ArrowUpRight } from "lucide-react";
@@ -12,25 +11,9 @@ const LINKEDIN = "https://www.linkedin.com/in/muhammadnaufalarif/";
 const GITHUB = "https://github.com/naufallariff";
 const SHELFUI = "https://shelfui.pages.dev";
 
-const clock = new Intl.DateTimeFormat("en-GB", {
-    timeZone: "Asia/Jakarta",
-    hour: "2-digit",
-    minute: "2-digit",
-    second: "2-digit",
-    hour12: false,
-});
-
 export function Footer() {
     const t = useTranslations("Footer");
     const reduce = useReducedMotion();
-    const [time, setTime] = useState("");
-
-    useEffect(() => {
-        const tick = () => setTime(clock.format(new Date()));
-        tick();
-        const id = window.setInterval(tick, 1000);
-        return () => window.clearInterval(id);
-    }, []);
 
     return (
         <footer id="contact" className="relative z-10 mx-auto w-full max-w-5xl scroll-mt-24 px-6 pb-12 pt-24 md:px-8 md:pb-16 md:pt-32">
@@ -40,27 +23,23 @@ export function Footer() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
             >
-                <LiquidCard className="flex flex-col items-center rounded-5xl px-6 py-14 text-center md:px-14 md:py-20">
-                    {/* Soft dual-tone specular glow inside the chamber */}
+                <LiquidCard className="flex flex-col items-center rounded-5xl px-6 py-16 text-center md:px-14 md:py-22">
                     <div
                         aria-hidden
                         className="pointer-events-none absolute -top-24 left-1/2 h-56 w-4/5 -translate-x-1/2 rounded-full opacity-75"
                         style={{
                             background:
-                                "radial-gradient(ellipse at center, rgba(59, 130, 246, 0.25) 0%, rgba(245, 158, 11, 0.14) 55%, transparent 78%)",
+                                "radial-gradient(ellipse at center, rgba(59, 130, 246, 0.24) 0%, rgba(245, 158, 11, 0.14) 55%, transparent 78%)",
                         }}
                     />
 
-                    <span className="liquid-pill relative z-10 mb-7 inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-medium text-slate-600 dark:text-slate-300">
-                        <span className="h-2 w-2 rounded-full bg-emerald-500" />
-                        <span>
-                            {t("location")} · <span className="tabular-nums">{time || "--:--:--"}</span> WIB
-                        </span>
-                    </span>
-
-                    <h2 className="relative z-10 max-w-2xl text-3xl font-bold leading-[1.08] tracking-[-0.035em] text-slate-900 md:text-5xl dark:text-white">
+                    <h2 className="relative z-10 max-w-2xl text-3xl font-bold leading-[1.06] tracking-[-0.035em] text-slate-900 md:text-5xl dark:text-white">
                         {t("headline")}
                     </h2>
+
+                    <p className="relative z-10 mt-4 max-w-md text-sm leading-relaxed text-slate-600 md:text-base dark:text-slate-300">
+                        {t("subline")}
+                    </p>
 
                     <div className="relative z-10 mt-9 flex w-full flex-col items-center justify-center gap-3.5 sm:flex-row">
                         <a
@@ -113,7 +92,7 @@ export function Footer() {
                         <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} />
                     </a>
 
-                    <div className="relative z-10 mt-12 flex flex-col items-center gap-3 border-t border-black/8 pt-6 text-xs text-slate-500 sm:flex-row sm:justify-between sm:gap-6 md:w-full dark:border-white/10 dark:text-slate-400">
+                    <div className="relative z-10 mt-12 flex w-full flex-col items-center gap-3 border-t border-black/8 pt-6 text-xs text-slate-500 sm:flex-row sm:justify-between dark:border-white/10 dark:text-slate-400">
                         <div className="flex items-center gap-2">
                             <BrandMark className="h-5 w-5 text-slate-700 dark:text-slate-300" />
                             <span className="font-medium text-slate-700 dark:text-slate-300">

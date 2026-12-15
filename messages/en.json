@@ -1,13 +1,13 @@
 {
     "Meta": {
-        "title": "Muhammad Naufal Arif",
-        "description": "Data annotation, 3D LiDAR QA, and full-stack web engineering by Muhammad Naufal Arif."
+        "title": "Muhammad Naufal Arif — Software Engineer & Founder of ShelfUI",
+        "description": "Product-minded software engineer, founder of ShelfUI, and 3D LiDAR data QA specialist building reliable web and desktop software for clients worldwide."
     },
     "Navigation": {
         "home": "Home",
         "journey": "Experience",
         "gallery": "Projects",
-        "stack": "Tools",
+        "stack": "Capabilities",
         "certs": "Certifications",
         "contact": "Contact",
         "switchLang": "Switch language",
@@ -15,24 +15,24 @@
         "menu": "Menu"
     },
     "Hero": {
-        "badge": "Available for new roles",
+        "founderLine": "Founder of ShelfUI",
         "name": "Muhammad Naufal Arif",
-        "role": "Data annotation, QA & web engineering",
-        "about": "Information Systems graduate based in Tangerang. From February to September 2026, I handled 4D traffic annotation, 3D LiDAR point cloud labeling, and data QA. I also ship web and desktop software used daily by Uwais Telur.",
-        "btnExplore": "Explore experience",
+        "role": "Product-minded software engineer & data QA",
+        "about": "I design and build fast web products, desktop systems, and clean interfaces for founders and teams—while bringing precision from 3D LiDAR data QA and 4D annotation.",
+        "btnExplore": "Start a project",
         "btnDownload": "Updated resume in preparation"
     },
     "Metrics": {
         "items": {
             "qa": {
-                "title": "Core focus",
+                "title": "Precision",
                 "value": "Data QA",
-                "description": "Auditing object labels, boundaries, and tracking IDs against strict annotation guidelines."
+                "description": "Auditing 3D LiDAR labels, boundaries, and tracking IDs against strict project guidelines."
             },
             "web": {
                 "title": "Engineering",
                 "value": "Full-Stack",
-                "description": "Shipping reliable applications from database and backend logic down to crisp interfaces."
+                "description": "Shipping reliable web and desktop apps from database design to fluid user interfaces."
             },
             "gpa": {
                 "title": "Education",
@@ -44,6 +44,8 @@
     "Experience": {
         "sectionTag": "Experience",
         "sectionTitle": "Work history",
+        "previousRole": "Previous role",
+        "nextRole": "Next role",
         "jobs": [
             {
                 "role": "Application & website developer",
@@ -140,27 +142,31 @@
         "nextProject": "Next project"
     },
     "Stack": {
-        "sectionTag": "Tools",
-        "sectionTitle": "Tools & workflow",
+        "sectionTag": "Capabilities",
+        "sectionTitle": "How I help clients",
         "ai": {
+            "short": "Data QA",
             "title": "Data annotation & QA",
-            "desc": "3D LiDAR point cloud mapping, semantic segmentation, bounding box tracking, and systematic quality audits."
+            "desc": "3D LiDAR point cloud mapping, semantic segmentation, 4D bounding box tracking, and structured quality audits that keep training datasets clean."
         },
         "web": {
-            "title": "Web engineering",
-            "desc": "TypeScript, React, Next.js, Node.js, and Laravel."
+            "short": "Web & Apps",
+            "title": "Full-stack web & desktop",
+            "desc": "Shipping responsive marketing sites, product catalogs, and offline-capable desktop software with thoughtful UX and maintainable architecture."
         },
         "data": {
+            "short": "Systems",
             "title": "Data & deployment",
-            "desc": "MySQL, PostgreSQL, SQLite, Git, and Vercel."
+            "desc": "Reliable schemas, automated builds, and fast global edge deployment on Cloudflare Pages and Vercel."
         },
         "cert": {
-            "title": "Working style",
-            "desc": "Following strict guidelines, documenting edge cases clearly, and giving direct feedback. English: B1–B2."
+            "short": "Workflow",
+            "title": "Clear async collaboration",
+            "desc": "Working smoothly across time zones with concise written updates, documented edge cases, and dependable handoffs."
         }
     },
     "Certifications": {
-        "sectionTag": "Learning",
+        "sectionTag": "Credentials",
         "sectionTitle": "Certifications",
         "items": {
             "ibm": "Code Generation with IBM Granite — IBM SkillsBuild",
@@ -170,12 +176,13 @@
         "issued": "Issued"
     },
     "Footer": {
-        "headline": "Start a conversation.",
-        "emailText": "Send an email",
+        "headline": "Let's build something lasting.",
+        "subline": "Currently taking on select web engineering, UI library, and data QA engagements.",
+        "emailText": "Email me",
         "rights": "© 2026 Muhammad Naufal Arif. All rights reserved.",
         "location": "Tangerang, Indonesia",
         "copied": "Copied to clipboard",
-        "studioText": "More project work at ShelfUI"
+        "studioText": "Explore ShelfUI — live web interface library"
     },
     "NotFound": {
         "title": "Page not found",

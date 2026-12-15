@@ -4,8 +4,8 @@ type BrandMarkProps = {
 };
 
 /**
- * Geometric "NA" monogram crafted as a continuous optical ribbon.
- * Uses currentColor so light, dark, and hover states come strictly from CSS.
+ * Geometric "NA" monogram designed to stay razor-sharp from 16px favicons to large headers.
+ * Single unified stroke language using currentColor for theme consistency.
  */
 export function BrandMark({ className = "h-6 w-6", title }: BrandMarkProps) {
     return (
@@ -18,21 +18,33 @@ export function BrandMark({ className = "h-6 w-6", title }: BrandMarkProps) {
             aria-label={title}
             aria-hidden={title ? undefined : true}
         >
-            <path
-                d="M6.5 24.5V8.75C6.5 7.45 8.1 6.84 8.96 7.82L16.85 16.8C17.42 17.45 18.5 17.05 18.5 16.18V7.5"
+            <rect
+                x="1.5"
+                y="1.5"
+                width="29"
+                height="29"
+                rx="8.5"
+                fill="currentColor"
+                fillOpacity="0.08"
                 stroke="currentColor"
-                strokeWidth="2.8"
+                strokeOpacity="0.22"
+                strokeWidth="1.5"
+            />
+            <path
+                d="M9.5 22.5V9.5L16.5 22.5V9.5"
+                stroke="currentColor"
+                strokeWidth="2.6"
                 strokeLinecap="round"
                 strokeLinejoin="round"
             />
             <path
-                d="M15.2 24.5L21.35 8.42C21.74 7.4 23.19 7.4 23.58 8.42L27.5 24.5"
+                d="M19.5 22.5L22.5 9.5L25.5 22.5"
                 stroke="currentColor"
-                strokeWidth="2.8"
+                strokeWidth="2.4"
                 strokeLinecap="round"
                 strokeLinejoin="round"
             />
-            <circle cx="20.6" cy="21" r="1.75" fill="currentColor" />
+            <circle cx="22.5" cy="18.2" r="1.45" fill="currentColor" />
         </svg>
     );
 }

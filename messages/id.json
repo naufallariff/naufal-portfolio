@@ -1,13 +1,13 @@
 {
     "Meta": {
-        "title": "Muhammad Naufal Arif",
-        "description": "Anotasi data, QA 3D LiDAR, dan pengembangan web pilihan dari Muhammad Naufal Arif."
+        "title": "Muhammad Naufal Arif — Software Engineer & Pendiri ShelfUI",
+        "description": "Software engineer berorientasi produk, pendiri ShelfUI, dan spesialis QA data 3D LiDAR yang membangun aplikasi web serta desktop untuk klien global."
     },
     "Navigation": {
         "home": "Beranda",
         "journey": "Pengalaman",
         "gallery": "Proyek",
-        "stack": "Alat",
+        "stack": "Kapabilitas",
         "certs": "Sertifikasi",
         "contact": "Kontak",
         "switchLang": "Ganti bahasa",
@@ -15,24 +15,24 @@
         "menu": "Menu"
     },
     "Hero": {
-        "badge": "Terbuka untuk peluang baru",
+        "founderLine": "Pendiri ShelfUI",
         "name": "Muhammad Naufal Arif",
-        "role": "Anotasi data, QA & pengembangan web",
-        "about": "Lulusan Sistem Informasi yang berbasis di Tangerang. Pada Februari–September 2026, saya menangani anotasi rambu 4D, pelabelan point cloud 3D LiDAR, dan QA data. Saya juga membangun aplikasi web serta desktop yang dipakai harian oleh Uwais Telur.",
-        "btnExplore": "Lihat pengalaman",
+        "role": "Software engineer berorientasi produk & QA data",
+        "about": "Saya merancang dan membangun produk web cepat, aplikasi desktop, serta antarmuka yang bersih untuk founder dan tim—dengan ketelitian dari pengalaman QA data 3D LiDAR.",
+        "btnExplore": "Mulai proyek",
         "btnDownload": "CV terbaru sedang disiapkan"
     },
     "Metrics": {
         "items": {
             "qa": {
-                "title": "Fokus utama",
+                "title": "Ketelitian",
                 "value": "Data QA",
-                "description": "Memeriksa label objek, batas ruang, dan ID pelacakan agar patuh pada pedoman anotasi."
+                "description": "Mengaudit label 3D LiDAR, batas objek, dan ID pelacakan agar patuh pada pedoman proyek."
             },
             "web": {
                 "title": "Rekayasa",
                 "value": "Full-Stack",
-                "description": "Membangun aplikasi yang rapi dari basis data dan server hingga antarmuka."
+                "description": "Membangun aplikasi web dan desktop yang andal dari desain basis data hingga antarmuka."
             },
             "gpa": {
                 "title": "Pendidikan",
@@ -44,6 +44,8 @@
     "Experience": {
         "sectionTag": "Pengalaman",
         "sectionTitle": "Riwayat kerja",
+        "previousRole": "Peran sebelumnya",
+        "nextRole": "Peran berikutnya",
         "jobs": [
             {
                 "role": "Pengembang aplikasi & situs",
@@ -140,27 +142,31 @@
         "nextProject": "Proyek berikutnya"
     },
     "Stack": {
-        "sectionTag": "Alat",
-        "sectionTitle": "Alat & alur kerja",
+        "sectionTag": "Kapabilitas",
+        "sectionTitle": "Cara saya membantu klien",
         "ai": {
+            "short": "Data QA",
             "title": "Anotasi & QA data",
-            "desc": "Pemetaan point cloud 3D LiDAR, segmentasi semantik, pelacakan bounding box, dan audit kualitas data secara sistematis."
+            "desc": "Pemetaan point cloud 3D LiDAR, segmentasi semantik, pelacakan bounding box 4D, dan audit kualitas terstruktur untuk menjaga dataset tetap bersih."
         },
         "web": {
-            "title": "Pengembangan web",
-            "desc": "TypeScript, React, Next.js, Node.js, dan Laravel."
+            "short": "Web & Aplikasi",
+            "title": "Pengembangan web & desktop",
+            "desc": "Membangun landing page responsif, katalog produk, dan aplikasi desktop offline dengan UX rapi serta arsitektur mudah dirawat."
         },
         "data": {
+            "short": "Sistem",
             "title": "Data & deployment",
-            "desc": "MySQL, PostgreSQL, SQLite, Git, dan Vercel."
+            "desc": "Skema basis data yang andal, build otomatis, dan deployment cepat di Cloudflare Pages serta Vercel."
         },
         "cert": {
-            "title": "Cara kerja",
-            "desc": "Patuh pada pedoman teknis, mendokumentasikan kasus tepi dengan jelas, dan memberi masukan yang terarah. Bahasa Inggris: B1–B2."
+            "short": "Kolaborasi",
+            "title": "Kolaborasi asinkron yang jelas",
+            "desc": "Terbiasa bekerja lintas zona waktu dengan laporan tertulis yang ringkas, dokumentasi kasus tepi, dan serah terima rapi."
         }
     },
     "Certifications": {
-        "sectionTag": "Pembelajaran",
+        "sectionTag": "Kredensial",
         "sectionTitle": "Sertifikasi",
         "items": {
             "ibm": "Code Generation dengan IBM Granite — IBM SkillsBuild",
@@ -170,12 +176,13 @@
         "issued": "Terbit"
     },
     "Footer": {
-        "headline": "Mari berbincang.",
+        "headline": "Mari bangun sesuatu yang bertahan lama.",
+        "subline": "Saat ini terbuka untuk proyek terpilih di bidang pengembangan web, sistem antarmuka, dan QA data.",
         "emailText": "Kirim email",
         "rights": "© 2026 Muhammad Naufal Arif. Hak cipta dilindungi.",
         "location": "Tangerang, Indonesia",
         "copied": "Tersalin ke clipboard",
-        "studioText": "Lihat karya lainnya di ShelfUI"
+        "studioText": "Jelajahi ShelfUI — pustaka antarmuka web"
     },
     "NotFound": {
         "title": "Halaman tidak ditemukan",
