@@ -4,10 +4,10 @@ type BrandMarkProps = {
 };
 
 /**
- * Geometric "NA" monogram designed to stay razor-sharp from 16px favicons to large headers.
- * Single unified stroke language using currentColor for theme consistency.
+ * Modern Apple Liquid Glass monogram mark ("N" fluid ribbon inside a soft squircle).
+ * Uses currentColor with balanced optical weight so it stays crisp from 16px to large displays.
  */
-export function BrandMark({ className = "h-6 w-6", title }: BrandMarkProps) {
+export function BrandMark({ className = "h-7 w-7", title }: BrandMarkProps) {
     return (
         <svg
             viewBox="0 0 32 32"
@@ -18,33 +18,37 @@ export function BrandMark({ className = "h-6 w-6", title }: BrandMarkProps) {
             aria-label={title}
             aria-hidden={title ? undefined : true}
         >
+            {/* Soft liquid squircle glass capsule */}
             <rect
                 x="1.5"
                 y="1.5"
                 width="29"
                 height="29"
-                rx="8.5"
+                rx="9.5"
                 fill="currentColor"
-                fillOpacity="0.08"
+                fillOpacity="0.07"
                 stroke="currentColor"
                 strokeOpacity="0.22"
-                strokeWidth="1.5"
+                strokeWidth="1.25"
             />
+            {/* Delicate top specular reflection arc */}
             <path
-                d="M9.5 22.5V9.5L16.5 22.5V9.5"
+                d="M8.5 5.2H23.5"
                 stroke="currentColor"
-                strokeWidth="2.6"
+                strokeOpacity="0.32"
+                strokeWidth="1"
+                strokeLinecap="round"
+            />
+            {/* Fluid continuous "N" liquid ribbon */}
+            <path
+                d="M9.5 22.2V11.8C9.5 9.6 12.1 8.6 13.6 10.2L18.4 21.8C19.9 23.4 22.5 22.4 22.5 20.2V9.8"
+                stroke="currentColor"
+                strokeWidth="2.8"
                 strokeLinecap="round"
                 strokeLinejoin="round"
             />
-            <path
-                d="M19.5 22.5L22.5 9.5L25.5 22.5"
-                stroke="currentColor"
-                strokeWidth="2.4"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-            />
-            <circle cx="22.5" cy="18.2" r="1.45" fill="currentColor" />
+            {/* Subtle optical refraction droplet */}
+            <circle cx="22.5" cy="9.8" r="1.4" fill="currentColor" fillOpacity="0.45" />
         </svg>
     );
 }

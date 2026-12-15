@@ -14,31 +14,44 @@ export default function AppleIcon() {
                     alignItems: "center",
                     justifyContent: "center",
                     background:
-                        "linear-gradient(145deg, #162238 0%, #090e18 55%, #1c2c4a 100%)",
+                        "radial-gradient(120% 100% at 24% 16%, rgba(91, 155, 255, 0.55) 0%, rgba(27, 95, 209, 0.18) 38%, rgba(9, 14, 24, 0) 68%), radial-gradient(90% 90% at 82% 86%, rgba(52, 195, 154, 0.34) 0%, rgba(9, 14, 24, 0) 62%), linear-gradient(148deg, #13223d 0%, #09101d 54%, #10203a 100%)",
+                    position: "relative",
                 }}
             >
+                <div
+                    style={{
+                        position: "absolute",
+                        top: 12,
+                        left: 34,
+                        width: 112,
+                        height: 6,
+                        borderRadius: 999,
+                        background:
+                            "linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.38) 50%, rgba(255,255,255,0) 100%)",
+                    }}
+                />
                 <svg
-                    width="118"
-                    height="118"
+                    width="116"
+                    height="116"
                     viewBox="0 0 32 32"
                     fill="none"
                     xmlns="http://www.w3.org/2000/svg"
                 >
+                    <defs>
+                        <linearGradient id="liquidRibbonApple" x1="8" y1="8" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stopColor="#FFFFFF" />
+                            <stop offset="55%" stopColor="#CFE2FF" />
+                            <stop offset="100%" stopColor="#5B9BFF" />
+                        </linearGradient>
+                    </defs>
                     <path
-                        d="M6.5 24V8L15.5 24V8"
-                        stroke="#F8FAFC"
-                        strokeWidth="3.1"
+                        d="M8.5 23.2V11.4C8.5 8.8 11.7 7.6 13.5 9.5L18.5 22.5C20.3 24.4 23.5 23.2 23.5 20.6V8.8"
+                        stroke="url(#liquidRibbonApple)"
+                        strokeWidth="3.6"
                         strokeLinecap="round"
                         strokeLinejoin="round"
                     />
-                    <path
-                        d="M19 24L22.5 8L26 24"
-                        stroke="#60A5FA"
-                        strokeWidth="2.9"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                    />
-                    <circle cx="22.5" cy="18.6" r="1.8" fill="#F59E0B" />
+                    <circle cx="23.5" cy="8.8" r="2" fill="#34C39A" />
                 </svg>
             </div>
         ),
