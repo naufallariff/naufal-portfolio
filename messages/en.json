@@ -1,6 +1,6 @@
 {
     "Meta": {
-        "title": "Muhammad Naufal Arif — Software Engineer & Founder of ShelfUI",
+        "title": "Muhammad Naufal Arif | Software Engineer & Founder of ShelfUI",
         "description": "Product-minded software engineer, founder of ShelfUI, and 3D LiDAR data QA specialist building reliable web and desktop software for clients worldwide."
     },
     "Navigation": {
@@ -18,7 +18,7 @@
         "founderLine": "Founder of ShelfUI",
         "name": "Muhammad Naufal Arif",
         "role": "Product-minded software engineer & data QA",
-        "about": "I design and build fast web products, desktop systems, and clean interfaces for founders and teams—while bringing precision from 3D LiDAR data QA and 4D annotation.",
+        "about": "I design and build fast web products, desktop systems, and clean interfaces for founders and teams, bringing precision from 3D LiDAR data QA and 4D annotation.",
         "btnExplore": "Start a project",
         "btnDownload": "Download CV",
         "cvWeb": "Web Engineering CV",
@@ -171,9 +171,9 @@
         "sectionTag": "Credentials",
         "sectionTitle": "Certifications",
         "items": {
-            "ibm": "Code Generation with IBM Granite — IBM SkillsBuild",
-            "gamelab": "Backend Developer Bootcamp — Gamelab Indonesia",
-            "infinite": "Web Development Study — Infinite Learning"
+            "ibm": "Code Generation with IBM Granite, IBM SkillsBuild",
+            "gamelab": "Backend Developer Bootcamp, Gamelab Indonesia",
+            "infinite": "Web Development Study, Infinite Learning"
         },
         "issued": "Issued"
     },
@@ -184,7 +184,7 @@
         "rights": "© 2026 Muhammad Naufal Arif. All rights reserved.",
         "location": "Tangerang, Indonesia",
         "copied": "Copied to clipboard",
-        "studioText": "Explore ShelfUI — live web interface library"
+        "studioText": "Explore ShelfUI: live web interface library"
     },
     "NotFound": {
         "title": "Page not found",

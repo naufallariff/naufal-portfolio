@@ -6,16 +6,32 @@ import { useTranslations } from "next-intl";
 import { Briefcase, ChevronLeft, ChevronRight } from "lucide-react";
 import { SectionHeader } from "../ui/SectionHeader";
 import { LiquidCard } from "../ui/LiquidCard";
+import { LiquidTabs } from "../ui/LiquidTabs";
 
 type Job = { role: string; company: string; period: string; description: string };
 
 const HIDDEN_COMPANY = "ibnu jauzi";
-const SPRING_PILL = { type: "spring" as const, duration: 0.4, bounce: 0 };
+
+function getRoleTags(role: string): string[] {
+    const r = role.toLowerCase();
+    if (r.includes("application") || r.includes("aplikasi")) {
+        return ["Tauri", "Rust", "React", "SQLite"];
+    }
+    if (r.includes("qa")) {
+        return ["3D LiDAR", "Semantic OCC", "Quality Audits", "Feedback"];
+    }
+    if (r.includes("semantic occ")) {
+        return ["3D LiDAR", "Point Cloud", "Segmentation"];
+    }
+    if (r.includes("traffic") || r.includes("rambu")) {
+        return ["4D Annotation", "Bounding Box", "Tracking IDs"];
+    }
+    return ["Audit", "Operations", "Reconciliation"];
+}
 
 /**
- * Scalable Master-Detail Experience Deck.
- * Stays compact at any number of roles without growing endlessly down the page
- * or clipping card shadows inside animated height containers.
+ * Scalable Master-Detail Experience Deck with draggable Liquid Glass droplet selector.
+ * Uses self-start alignment + role focus chips to prevent awkward empty space.
  */
 export function Timeline() {
     const t = useTranslations("Experience");
@@ -26,10 +42,28 @@ export function Timeline() {
 
     const [activeIndex, setActiveIndex] = useState(0);
     const current = jobs[activeIndex] ?? jobs[0];
+    const tags = getRoleTags(current.role);
 
     const step = (delta: number) => {
         setActiveIndex((idx) => (idx + delta + jobs.length) % jobs.length);
     };
+
+    const tabItems = jobs.map((job, idx) => ({
+        id: String(idx),
+        content: (
+            <div className="flex flex-col items-start text-left">
+                <span className="text-[11px] font-semibold tabular-nums text-apple-electric dark:text-apple-azure">
+                    {job.period}
+                </span>
+                <span className="mt-0.5 line-clamp-1 text-sm font-semibold tracking-[-0.015em]">
+                    {job.role}
+                </span>
+                <span className="mt-0.5 line-clamp-1 text-xs opacity-75">
+                    {job.company}
+                </span>
+            </div>
+        ),
+    }));
 
     return (
         <section
@@ -38,52 +72,24 @@ export function Timeline() {
         >
             <SectionHeader tag={t("sectionTag")} title={t("sectionTitle")} />
 
-            <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:gap-6">
-                {/* Master index list (compact horizontal strip on mobile, vertical rail on desktop) */}
-                <div
-                    role="tablist"
-                    aria-label={t("sectionTitle")}
-                    className="flex gap-2 overflow-x-auto pb-2 lg:col-span-5 lg:flex-col lg:gap-1.5 lg:overflow-visible lg:pb-0"
-                >
-                    {jobs.map((job, idx) => {
-                        const active = idx === activeIndex;
-                        return (
-                            <button
-                                key={job.role + job.company}
-                                type="button"
-                                role="tab"
-                                aria-selected={active}
-                                onClick={() => setActiveIndex(idx)}
-                                className={`liquid-press relative flex min-w-[220px] shrink-0 flex-col items-start rounded-2xl px-4 py-3.5 text-left lg:min-w-0 lg:w-full ${
-                                    active
-                                        ? "text-slate-900 dark:text-white"
-                                        : "text-slate-600 hover:bg-black/[0.03] hover:text-slate-900 dark:text-slate-400 dark:hover:bg-white/[0.04] dark:hover:text-white"
-                                }`}
-                            >
-                                {active && (
-                                    <motion.span
-                                        layoutId="exp-active-pill"
-                                        transition={reduce ? { duration: 0 } : SPRING_PILL}
-                                        className="absolute inset-0 z-0 rounded-2xl border border-[var(--hairline-strong)] bg-[var(--bg-elevated)] shadow-[var(--glass-shadow)]"
-                                    />
-                                )}
-                                <span className="relative z-10 text-[11px] font-semibold tabular-nums text-apple-electric dark:text-apple-azure">
-                                    {job.period}
-                                </span>
-                                <span className="relative z-10 mt-0.5 line-clamp-1 text-sm font-semibold tracking-[-0.015em]">
-                                    {job.role}
-                                </span>
-                                <span className="relative z-10 mt-0.5 line-clamp-1 text-xs opacity-75">
-                                    {job.company}
-                                </span>
-                            </button>
-                        );
-                    })}
+            <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-12 lg:gap-6">
+                {/* Draggable vertical Liquid Glass selector rail */}
+                <div className="lg:col-span-5">
+                    <LiquidTabs
+                        items={tabItems}
+                        activeId={String(activeIndex)}
+                        onChange={(id) => setActiveIndex(Number(id))}
+                        orientation="vertical"
+                        ariaLabel={t("sectionTitle")}
+                        className="liquid-glass flex flex-col gap-1 rounded-3xl p-1.5"
+                        dropletClassName="rounded-2xl"
+                        itemClassName="w-full rounded-2xl px-4 py-3 text-left"
+                    />
                 </div>
 
-                {/* Single fixed-proportion Liquid Glass detail stage */}
-                <div className="lg:col-span-7">
-                    <LiquidCard className="flex h-full min-h-[270px] flex-col justify-between rounded-4xl p-6 md:p-8">
+                {/* Content-hugging Liquid Glass detail stage (no awkward empty gap) */}
+                <div className="self-start lg:col-span-7">
+                    <LiquidCard tilt maxTilt={2} className="flex flex-col rounded-4xl p-6 md:p-8">
                         <AnimatePresence mode="wait" initial={false}>
                             <motion.div
                                 key={current.role + current.company}
@@ -107,13 +113,24 @@ export function Timeline() {
                                     {current.role}
                                 </h3>
 
-                                <p className="mt-4 text-sm leading-relaxed text-slate-600 md:text-base dark:text-slate-300">
+                                <p className="mt-3.5 text-sm leading-relaxed text-slate-600 md:text-base dark:text-slate-300">
                                     {current.description}
                                 </p>
+
+                                <div className="mt-5 flex flex-wrap gap-2">
+                                    {tags.map((tag) => (
+                                        <span
+                                            key={tag}
+                                            className="rounded-full border border-black/6 bg-black/[0.03] px-3 py-1 text-xs font-medium text-slate-600 dark:border-white/10 dark:bg-white/[0.06] dark:text-slate-300"
+                                        >
+                                            {tag}
+                                        </span>
+                                    ))}
+                                </div>
                             </motion.div>
                         </AnimatePresence>
 
-                        <div className="relative z-10 mt-8 flex items-center justify-between border-t border-black/8 pt-5 dark:border-white/10">
+                        <div className="relative z-10 mt-7 flex items-center justify-between border-t border-black/8 pt-5 dark:border-white/10">
                             <span className="text-xs font-medium tabular-nums text-slate-500 dark:text-slate-400">
                                 {activeIndex + 1} / {jobs.length}
                             </span>

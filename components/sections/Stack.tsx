@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import { BrainCircuit, Code, Database, Workflow, type LucideIcon } from "lucide-react";
 import { SectionHeader } from "../ui/SectionHeader";
 import { LiquidCard } from "../ui/LiquidCard";
+import { LiquidTabs } from "../ui/LiquidTabs";
 
 type ItemId = "ai" | "web" | "data" | "cert";
 
@@ -28,15 +29,12 @@ const CAPABILITIES: { id: ItemId; icon: LucideIcon; tags: string[] }[] = [
     {
         id: "cert",
         icon: Workflow,
-        tags: ["Strict Guidelines", "Edge-Case Notes", "Async Reviews", "English B1–B2"],
+        tags: ["Strict Guidelines", "Edge-Case Notes", "Async Reviews", "English B1-B2"],
     },
 ];
 
-const SPRING_TAB = { type: "spring" as const, duration: 0.38, bounce: 0 };
-
 /**
- * Interactive Capabilities Switcher — replaces generic identical bento cards
- * with a clean liquid-pill tab bar and a single animated spotlight stage.
+ * Interactive Capabilities Switcher with draggable Liquid Glass droplet tabs.
  */
 export function Stack() {
     const t = useTranslations("Stack");
@@ -46,44 +44,30 @@ export function Stack() {
     const active = CAPABILITIES.find((item) => item.id === activeId) ?? CAPABILITIES[0];
     const ActiveIcon = active.icon;
 
+    const tabItems = CAPABILITIES.map(({ id, icon: Icon }) => ({
+        id,
+        content: (
+            <span className="inline-flex items-center gap-2 whitespace-nowrap">
+                <Icon className="h-3.5 w-3.5" strokeWidth={1.85} />
+                <span>{t(`${id}.short`)}</span>
+            </span>
+        ),
+    }));
+
     return (
         <section id="stack" className="relative z-10 mx-auto w-full max-w-5xl scroll-mt-28 px-6 pt-24 md:px-8 md:pt-32">
             <SectionHeader tag={t("sectionTag")} title={t("sectionTitle")} />
 
             <div className="mb-6 flex justify-center">
-                <div
-                    role="tablist"
-                    aria-label={t("sectionTitle")}
+                <LiquidTabs
+                    items={tabItems}
+                    activeId={activeId}
+                    onChange={(id) => setActiveId(id as ItemId)}
+                    ariaLabel={t("sectionTitle")}
                     className="liquid-pill inline-flex max-w-full flex-wrap justify-center gap-1 rounded-full p-1.5"
-                >
-                    {CAPABILITIES.map(({ id, icon: Icon }) => {
-                        const isActive = id === activeId;
-                        return (
-                            <button
-                                key={id}
-                                type="button"
-                                role="tab"
-                                aria-selected={isActive}
-                                onClick={() => setActiveId(id)}
-                                className={`liquid-press relative inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-medium md:px-5 md:text-sm ${
-                                    isActive
-                                        ? "text-slate-900 dark:text-white"
-                                        : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
-                                }`}
-                            >
-                                {isActive && (
-                                    <motion.span
-                                        layoutId="stack-active-tab"
-                                        transition={reduce ? { duration: 0 } : SPRING_TAB}
-                                        className="absolute inset-0 z-0 rounded-full border border-[var(--hairline-strong)] bg-[var(--bg-elevated)] shadow-sm"
-                                    />
-                                )}
-                                <Icon className="relative z-10 h-3.5 w-3.5" strokeWidth={1.85} />
-                                <span className="relative z-10">{t(`${id}.short`)}</span>
-                            </button>
-                        );
-                    })}
-                </div>
+                    dropletClassName="rounded-full"
+                    itemClassName="rounded-full px-4 py-2 text-xs font-medium md:px-5 md:text-sm"
+                />
             </div>
 
             <LiquidCard tilt maxTilt={2.5} className="rounded-4xl p-7 md:p-10">

@@ -4,6 +4,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useTranslations } from "next-intl";
 import { ArrowLeft, ArrowRight, Globe, Maximize2, X } from "lucide-react";
 import { SectionHeader } from "../ui/SectionHeader";
+import { LiquidTabs } from "../ui/LiquidTabs";
 import { ProjectSlideshow } from "../ui/ProjectSlideshow";
 import { useDragScroll } from "../ui/useDragScroll";
 
@@ -79,36 +80,21 @@ export function ProjectSlider() {
             <div className="mx-auto max-w-6xl px-6 md:px-8">
                 <SectionHeader tag={t("sectionTag")} title={t("sectionTitle")} />
                 <div className="-mt-4 mb-10 flex justify-center">
-                    <div className="liquid-pill flex max-w-full flex-wrap justify-center gap-1 rounded-full p-1.5">
-                        {FILTERS.map((item) => {
-                            const active = filter === item.id;
-                            return (
-                                <button
-                                    key={item.id}
-                                    type="button"
-                                    aria-pressed={active}
-                                    onClick={() => {
-                                        setFilter(item.id);
-                                        drag.ref.current?.scrollTo({ left: 0, behavior: "instant" });
-                                    }}
-                                    className={`liquid-press relative rounded-full px-4 py-2 text-xs font-medium md:px-5 md:text-sm ${
-                                        active
-                                            ? "text-slate-900 dark:text-white"
-                                            : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
-                                    }`}
-                                >
-                                    {active && (
-                                        <motion.span
-                                            layoutId="gallery-filter-pill"
-                                            transition={reduce ? { duration: 0 } : { type: "spring", duration: 0.4, bounce: 0 }}
-                                            className="absolute inset-0 z-0 rounded-full border border-[var(--hairline-strong)] bg-[var(--bg-elevated)] shadow-sm"
-                                        />
-                                    )}
-                                    <span className="relative z-10">{t(item.labelKey)}</span>
-                                </button>
-                            );
-                        })}
-                    </div>
+                    <LiquidTabs
+                        items={FILTERS.map((item) => ({
+                            id: item.id,
+                            content: <span className="whitespace-nowrap">{t(item.labelKey)}</span>,
+                        }))}
+                        activeId={filter}
+                        onChange={(id) => {
+                            setFilter(id as Category);
+                            drag.ref.current?.scrollTo({ left: 0, behavior: "instant" });
+                        }}
+                        ariaLabel={t("sectionTitle")}
+                        className="liquid-pill flex max-w-full flex-wrap justify-center gap-1 rounded-full p-1.5"
+                        dropletClassName="rounded-full"
+                        itemClassName="rounded-full px-4 py-2 text-xs font-medium md:px-5 md:text-sm"
+                    />
                 </div>
             </div>
 

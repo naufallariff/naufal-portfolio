@@ -59,13 +59,9 @@ export function Hero() {
     });
 
     // Multi-plane depth layers
-    const bgOrbX = useTransform(sx, [-1, 1], [32, -32]);
-    const bgOrbY = useTransform(sy, [-1, 1], [22, -22]);
-    const bgOrbScroll = useTransform(scrollYProgress, [0, 1], [0, 80]);
-
-    const wordX = useTransform(sx, [-1, 1], [24, -24]);
-    const wordY = useTransform(sy, [-1, 1], [12, -12]);
-    const wordScroll = useTransform(scrollYProgress, [0, 1], [0, 100]);
+    const auraX = useTransform(sx, [-1, 1], [28, -28]);
+    const auraY = useTransform(sy, [-1, 1], [18, -18]);
+    const auraScroll = useTransform(scrollYProgress, [0, 1], [0, 64]);
 
     const subjectX = useTransform(sx, [-1, 1], [-18, 18]);
     const subjectY = useTransform(sy, [-1, 1], [-10, 10]);
@@ -106,11 +102,11 @@ export function Hero() {
             {/* Layer 0: Subtle accent aura over ShelfUI dot-matrix canvas */}
             <motion.div
                 aria-hidden
-                style={reduce ? undefined : { x: bgOrbX, y: bgOrbScroll }}
+                style={reduce ? undefined : { x: auraX, y: auraScroll }}
                 className="pointer-events-none absolute inset-0 -z-10"
             >
                 <motion.div
-                    style={reduce ? undefined : { y: bgOrbY }}
+                    style={reduce ? undefined : { y: auraY }}
                     className="absolute right-[8%] top-[14%] h-[42vw] max-h-[520px] w-[42vw] max-w-[520px] rounded-full opacity-75"
                 >
                     <div
@@ -123,27 +119,13 @@ export function Hero() {
                 </motion.div>
             </motion.div>
 
-            {/* Layer 1: Subtle translucent display watermark */}
-            <motion.div
-                aria-hidden
-                style={reduce ? undefined : { x: wordX, y: wordScroll }}
-                className="pointer-events-none absolute inset-x-0 top-[18%] -z-10 flex select-none justify-center overflow-hidden md:top-[15%]"
-            >
-                <motion.span
-                    style={reduce ? undefined : { y: wordY }}
-                    className="whitespace-nowrap text-[clamp(4.5rem,17vw,14rem)] font-extrabold leading-none tracking-[-0.06em] text-slate-900/[0.04] dark:text-white/[0.038]"
-                >
-                    NAUFAL ARIF
-                </motion.span>
-            </motion.div>
-
             <div className="relative mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-8">
                 {/* Text column */}
                 <motion.div
                     style={reduce ? undefined : { x: copyX, y: copyScroll, opacity: heroFade }}
                     className="relative z-20 order-2 flex flex-col items-start lg:order-1 lg:col-span-6"
                 >
-                    {/* Understated founder link — no pulsing dot or generic badge */}
+                    {/* Understated founder link */}
                     <motion.a
                         {...enter(0)}
                         href={SHELFUI_URL}
@@ -247,7 +229,7 @@ export function Hero() {
                     </motion.div>
                 </motion.div>
 
-                {/* Seamless feathered 2.5D portrait cutout — busts optimizer cache & dissolves into dot-matrix */}
+                {/* Seamless feathered 2.5D portrait cutout */}
                 <div className="relative order-1 flex items-end justify-center lg:order-2 lg:col-span-6">
                     <motion.div
                         initial={reduce ? false : { opacity: 0, scale: 0.96, y: 18 }}

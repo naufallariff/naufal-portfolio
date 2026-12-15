@@ -1,6 +1,6 @@
 {
     "Meta": {
-        "title": "Muhammad Naufal Arif — Software Engineer & Pendiri ShelfUI",
+        "title": "Muhammad Naufal Arif | Software Engineer & Pendiri ShelfUI",
         "description": "Software engineer berorientasi produk, pendiri ShelfUI, dan spesialis QA data 3D LiDAR yang membangun aplikasi web serta desktop untuk klien global."
     },
     "Navigation": {
@@ -18,7 +18,7 @@
         "founderLine": "Pendiri ShelfUI",
         "name": "Muhammad Naufal Arif",
         "role": "Software engineer berorientasi produk & QA data",
-        "about": "Saya merancang dan membangun produk web cepat, aplikasi desktop, serta antarmuka yang bersih untuk founder dan tim—dengan ketelitian dari pengalaman QA data 3D LiDAR.",
+        "about": "Saya merancang dan membangun produk web cepat, aplikasi desktop, serta antarmuka yang bersih untuk founder dan tim, dengan ketelitian dari pengalaman QA data 3D LiDAR.",
         "btnExplore": "Mulai proyek",
         "btnDownload": "Unduh CV",
         "cvWeb": "CV Web Engineering",
@@ -171,9 +171,9 @@
         "sectionTag": "Kredensial",
         "sectionTitle": "Sertifikasi",
         "items": {
-            "ibm": "Code Generation dengan IBM Granite — IBM SkillsBuild",
-            "gamelab": "Bootcamp Backend Developer — Gamelab Indonesia",
-            "infinite": "Studi Web Development — Infinite Learning"
+            "ibm": "Code Generation dengan IBM Granite, IBM SkillsBuild",
+            "gamelab": "Bootcamp Backend Developer, Gamelab Indonesia",
+            "infinite": "Studi Web Development, Infinite Learning"
         },
         "issued": "Terbit"
     },
@@ -184,7 +184,7 @@
         "rights": "© 2026 Muhammad Naufal Arif. Hak cipta dilindungi.",
         "location": "Tangerang, Indonesia",
         "copied": "Tersalin ke clipboard",
-        "studioText": "Jelajahi ShelfUI — pustaka antarmuka web"
+        "studioText": "Jelajahi ShelfUI: pustaka antarmuka web"
     },
     "NotFound": {
         "title": "Halaman tidak ditemukan",

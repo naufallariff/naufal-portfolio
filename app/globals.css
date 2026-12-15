@@ -170,7 +170,7 @@
 }
 
 @layer utilities {
-  /* Single unified Apple Liquid Glass surface across ALL cards — dot-matrix subtly refracts through */
+  /* Single unified Apple Liquid Glass surface across ALL cards (dot-matrix subtly refracts through) */
   .liquid-glass {
     position: relative;
     isolation: isolate;
