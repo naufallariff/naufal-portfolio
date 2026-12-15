@@ -1,7 +1,8 @@
 "use client";
 
-import { useRef, type PointerEvent } from "react";
+import { useRef, useState, useEffect, type PointerEvent } from "react";
 import {
+    AnimatePresence,
     motion,
     useMotionValue,
     useReducedMotion,
@@ -11,15 +12,39 @@ import {
 } from "framer-motion";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
-import { ArrowRight, ArrowUpRight, Download } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ChevronDown, Download, FileText } from "lucide-react";
 
 const ENTER_EASE = [0.22, 1, 0.36, 1] as const;
 const SHELFUI_URL = "https://shelfui.pages.dev";
+const CV_OPTIONS = [
+    { key: "cvWeb", href: "/docs/naufal-arif-web-cv.pdf", size: "194 KB" },
+    { key: "cvData", href: "/docs/naufal-arif-data-qa-cv.pdf", size: "194 KB" },
+] as const;
 
 export function Hero() {
     const t = useTranslations("Hero");
     const reduce = useReducedMotion();
     const sectionRef = useRef<HTMLElement>(null);
+    const cvMenuRef = useRef<HTMLDivElement>(null);
+    const [cvOpen, setCvOpen] = useState(false);
+
+    useEffect(() => {
+        if (!cvOpen) return;
+        const onKey = (e: KeyboardEvent) => {
+            if (e.key === "Escape") setCvOpen(false);
+        };
+        const onClick = (e: MouseEvent) => {
+            if (cvMenuRef.current && !cvMenuRef.current.contains(e.target as Node)) {
+                setCvOpen(false);
+            }
+        };
+        window.addEventListener("keydown", onKey);
+        window.addEventListener("mousedown", onClick);
+        return () => {
+            window.removeEventListener("keydown", onKey);
+            window.removeEventListener("mousedown", onClick);
+        };
+    }, [cvOpen]);
 
     // Smooth pointer-tracked 2.5D parallax
     const px = useMotionValue(0);
@@ -171,14 +196,54 @@ export function Hero() {
                             />
                         </a>
 
-                        <button
-                            type="button"
-                            disabled
-                            className="liquid-pill liquid-press inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold text-slate-700 md:text-base dark:text-slate-200"
-                        >
-                            <Download className="h-4 w-4 text-slate-500 dark:text-slate-400" strokeWidth={1.75} />
-                            <span>{t("btnDownload")}</span>
-                        </button>
+                        <div ref={cvMenuRef} className="relative">
+                            <button
+                                type="button"
+                                onClick={() => setCvOpen((v) => !v)}
+                                aria-expanded={cvOpen}
+                                aria-haspopup="menu"
+                                className="liquid-pill liquid-press inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold text-slate-700 hover:text-slate-900 md:text-base dark:text-slate-200 dark:hover:text-white"
+                            >
+                                <Download className="h-4 w-4 text-slate-500 dark:text-slate-400" strokeWidth={1.75} />
+                                <span>{t("btnDownload")}</span>
+                                <ChevronDown
+                                    className={`h-4 w-4 text-slate-500 transition-transform duration-150 dark:text-slate-400 ${cvOpen ? "rotate-180" : ""}`}
+                                    strokeWidth={1.75}
+                                />
+                            </button>
+
+                            <AnimatePresence>
+                                {cvOpen && (
+                                    <motion.div
+                                        role="menu"
+                                        initial={reduce ? false : { opacity: 0, y: 6, scale: 0.97 }}
+                                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                                        exit={reduce ? { opacity: 0 } : { opacity: 0, y: 4, scale: 0.97 }}
+                                        transition={{ duration: 0.18, ease: [0.2, 0, 0, 1] }}
+                                        className="liquid-glass absolute left-0 top-full z-30 mt-2.5 w-64 origin-top-left rounded-2xl p-1.5"
+                                    >
+                                        {CV_OPTIONS.map((item) => (
+                                            <a
+                                                key={item.key}
+                                                role="menuitem"
+                                                href={item.href}
+                                                download
+                                                onClick={() => setCvOpen(false)}
+                                                className="liquid-press relative z-10 flex items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-700 hover:bg-black/5 hover:text-slate-900 dark:text-slate-200 dark:hover:bg-white/10 dark:hover:text-white"
+                                            >
+                                                <span className="flex items-center gap-2.5">
+                                                    <FileText className="h-4 w-4 text-apple-electric dark:text-apple-azure" strokeWidth={1.75} />
+                                                    <span>{t(item.key)}</span>
+                                                </span>
+                                                <span className="text-[11px] font-medium tabular-nums text-slate-500 dark:text-slate-400">
+                                                    {item.size}
+                                                </span>
+                                            </a>
+                                        ))}
+                                    </motion.div>
+                                )}
+                            </AnimatePresence>
+                        </div>
                     </motion.div>
                 </motion.div>
 

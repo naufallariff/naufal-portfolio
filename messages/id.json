@@ -20,7 +20,9 @@
         "role": "Software engineer berorientasi produk & QA data",
         "about": "Saya merancang dan membangun produk web cepat, aplikasi desktop, serta antarmuka yang bersih untuk founder dan tim—dengan ketelitian dari pengalaman QA data 3D LiDAR.",
         "btnExplore": "Mulai proyek",
-        "btnDownload": "CV terbaru sedang disiapkan"
+        "btnDownload": "Unduh CV",
+        "cvWeb": "CV Web Engineering",
+        "cvData": "CV Data Annotation"
     },
     "Metrics": {
         "items": {

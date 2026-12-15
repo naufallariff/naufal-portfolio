@@ -20,7 +20,9 @@
         "role": "Product-minded software engineer & data QA",
         "about": "I design and build fast web products, desktop systems, and clean interfaces for founders and teams—while bringing precision from 3D LiDAR data QA and 4D annotation.",
         "btnExplore": "Start a project",
-        "btnDownload": "Updated resume in preparation"
+        "btnDownload": "Download CV",
+        "cvWeb": "Web Engineering CV",
+        "cvData": "Data Annotation CV"
     },
     "Metrics": {
         "items": {
