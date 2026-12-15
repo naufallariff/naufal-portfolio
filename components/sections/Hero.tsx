@@ -68,11 +68,13 @@ export function Hero() {
 
     const subjectX = useTransform(sx, [-1, 1], [-18, 18]);
     const subjectY = useTransform(sy, [-1, 1], [-10, 10]);
-    const subjectScroll = useTransform(scrollYProgress, [0, 1], [0, 52]);
+    const subjectScroll = useTransform(scrollYProgress, [0, 1], [0, 72]);
+    const subjectScale = useTransform(scrollYProgress, [0, 1], [1, 0.94]);
     const subjectRotateY = useTransform(sx, [-1, 1], [-3, 3]);
 
     const copyX = useTransform(sx, [-1, 1], [-8, 8]);
-    const copyScroll = useTransform(scrollYProgress, [0, 1], [0, -24]);
+    const copyScroll = useTransform(scrollYProgress, [0, 1], [0, -48]);
+    const heroFade = useTransform(scrollYProgress, [0, 0.85], [1, 0.25]);
 
     const onPointerMove = (e: PointerEvent<HTMLElement>) => {
         if (e.pointerType !== "mouse" || reduce || !sectionRef.current) return;
@@ -137,7 +139,7 @@ export function Hero() {
             <div className="relative mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-8">
                 {/* Text column */}
                 <motion.div
-                    style={reduce ? undefined : { x: copyX, y: copyScroll }}
+                    style={reduce ? undefined : { x: copyX, y: copyScroll, opacity: heroFade }}
                     className="relative z-20 order-2 flex flex-col items-start lg:order-1 lg:col-span-6"
                 >
                     {/* Understated founder link — no pulsing dot or generic badge */}
@@ -239,19 +241,21 @@ export function Hero() {
                     </motion.div>
                 </motion.div>
 
-                {/* Seamless feathered 2.5D portrait cutout — zero rectangular box edges */}
+                {/* Seamless feathered 2.5D portrait cutout — busts optimizer cache & dissolves into dot-matrix */}
                 <div className="relative order-1 flex items-end justify-center lg:order-2 lg:col-span-6">
                     <motion.div
-                        initial={reduce ? false : { opacity: 0, scale: 0.97, y: 18 }}
+                        initial={reduce ? false : { opacity: 0, scale: 0.96, y: 18 }}
                         animate={{ opacity: 1, scale: 1, y: 0 }}
-                        transition={reduce ? { duration: 0 } : { duration: 0.6, ease: ENTER_EASE }}
+                        transition={reduce ? { duration: 0 } : { duration: 0.55, ease: ENTER_EASE }}
                         style={
                             reduce
                                 ? undefined
                                 : {
                                       x: subjectX,
                                       y: subjectScroll,
+                                      scale: subjectScale,
                                       rotateY: subjectRotateY,
+                                      opacity: heroFade,
                                       transformPerspective: 1100,
                                   }
                         }
@@ -259,13 +263,14 @@ export function Hero() {
                     >
                         <motion.div
                             style={reduce ? undefined : { y: subjectY }}
-                            className="relative aspect-square w-full"
+                            className="relative aspect-square w-full [mask-image:radial-gradient(ellipse_78%_84%_at_50%_46%,black_58%,transparent_98%)]"
                         >
                             <Image
-                                src="/images/profile/naufal-portrait.webp"
+                                src="/images/profile/naufal-portrait-v2.webp"
                                 alt={t("name")}
                                 fill
                                 priority
+                                unoptimized
                                 sizes="(min-width: 1024px) 540px, (min-width: 640px) 440px, 380px"
                                 className="select-none object-contain object-bottom"
                                 draggable={false}
@@ -274,12 +279,6 @@ export function Hero() {
                     </motion.div>
                 </div>
             </div>
-
-            {/* Bottom smooth blend into next section */}
-            <div
-                aria-hidden
-                className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-linear-to-t from-[var(--bg)] to-transparent"
-            />
         </section>
     );
 }
