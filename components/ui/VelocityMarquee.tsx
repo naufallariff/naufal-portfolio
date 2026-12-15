@@ -64,7 +64,7 @@ export function VelocityMarquee() {
     return (
         <section
             aria-label="Core technologies and disciplines"
-            className="relative z-10 w-full overflow-hidden py-10 md:py-12"
+            className="relative z-10 w-full overflow-hidden pb-6 pt-10 md:pb-8 md:pt-12"
         >
             <div className="liquid-glass border-x-0 py-3.5 md:py-4">
                 <motion.div

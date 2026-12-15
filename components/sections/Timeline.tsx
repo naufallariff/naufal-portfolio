@@ -87,13 +87,13 @@ export function Timeline() {
         <section
             ref={scrollRef}
             id="journey"
-            className={`relative z-10 w-full scroll-mt-24 ${
-                reduce ? "py-6 md:py-8" : "py-6 md:min-h-[160vh] md:py-0"
+            className={`relative z-10 w-full scroll-mt-20 ${
+                reduce ? "py-6 md:py-8" : "py-4 md:h-[220vh] md:py-0"
             }`}
         >
             <div
                 className={`mx-auto w-full max-w-5xl px-6 md:px-8 ${
-                    reduce ? "" : "md:sticky md:top-20 md:py-6"
+                    reduce ? "" : "md:sticky md:top-[max(5rem,calc(50vh-220px))] md:py-4"
                 }`}
             >
                 <SectionHeader tag={t("sectionTag")} title={t("sectionTitle")} />
