@@ -85,10 +85,13 @@ export function Hero() {
         py.set(0);
     };
 
+    const nameWords = t("name").split(" ");
     const enter = (delay: number) => ({
-        initial: reduce ? false : { opacity: 0, y: 12, filter: "blur(4px)" },
+        initial: reduce ? false : { opacity: 0, y: 14, filter: "blur(4px)" },
         animate: { opacity: 1, y: 0, filter: "blur(0px)" },
-        transition: reduce ? { duration: 0 } : { duration: 0.36, delay, ease: ENTER_EASE },
+        transition: reduce
+            ? { duration: 0 }
+            : { type: "spring" as const, stiffness: 190, damping: 24, mass: 0.7, delay },
     });
 
     return (
@@ -140,12 +143,31 @@ export function Hero() {
                         />
                     </motion.a>
 
-                    <motion.h1
-                        {...enter(0.08)}
-                        className="text-[clamp(2.75rem,5.8vw,4.95rem)] font-extrabold leading-[1.01] tracking-[-0.045em] text-slate-900 dark:text-white"
-                    >
-                        {t("name")}
-                    </motion.h1>
+                    {/* Staggered masked kinetic display headline */}
+                    <h1 className="text-[clamp(2.75rem,5.8vw,4.95rem)] font-extrabold leading-[1.03] tracking-[-0.045em] text-slate-900 dark:text-white">
+                        {nameWords.map((word, idx) => (
+                            <span key={`${word}-${idx}`} className="inline-block overflow-hidden pr-[0.22em] align-bottom">
+                                <motion.span
+                                    initial={reduce ? false : { y: "108%", opacity: 0 }}
+                                    animate={{ y: "0%", opacity: 1 }}
+                                    transition={
+                                        reduce
+                                            ? { duration: 0 }
+                                            : {
+                                                  type: "spring",
+                                                  stiffness: 185,
+                                                  damping: 24,
+                                                  mass: 0.72,
+                                                  delay: 0.06 + idx * 0.07,
+                                              }
+                                    }
+                                    className="inline-block"
+                                >
+                                    {word}
+                                </motion.span>
+                            </span>
+                        ))}
+                    </h1>
 
                     <motion.p
                         {...enter(0.16)}

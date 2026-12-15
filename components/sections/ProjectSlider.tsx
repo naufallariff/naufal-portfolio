@@ -117,6 +117,7 @@ export function ProjectSlider() {
                                     </span>
                                     <button
                                         type="button"
+                                        data-cursor="Preview"
                                         onClick={() => setExpanded(project)}
                                         aria-label={`Preview ${title}`}
                                         className="liquid-press flex h-6 w-6 items-center justify-center rounded-full text-slate-500 hover:bg-black/5 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-white/10 dark:hover:text-white"

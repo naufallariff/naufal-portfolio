@@ -1,5 +1,6 @@
 import { Hero } from "../../components/sections/Hero";
 import { Metrics } from "../../components/sections/Metrics";
+import { VelocityMarquee } from "../../components/ui/VelocityMarquee";
 import { Timeline } from "../../components/sections/Timeline";
 import { ProjectSlider } from "../../components/sections/ProjectSlider";
 import { Stack } from "../../components/sections/Stack";
@@ -11,6 +12,7 @@ export default function Home() {
     <>
       <Hero />
       <Metrics />
+      <VelocityMarquee />
       <Timeline />
       <ProjectSlider />
       <Stack />

@@ -14,6 +14,7 @@ import {
     useScroll,
     useSpring,
     useMotionValue,
+    useMotionValueEvent,
     useReducedMotion,
 } from "framer-motion";
 import { useTheme } from "next-themes";
@@ -50,6 +51,7 @@ export function NavBar() {
     const [isOpen, setIsOpen] = useState(false);
     const [activeId, setActiveId] = useState<string>("journey");
     const [dragging, setDragging] = useState(false);
+    const [hidden, setHidden] = useState(false);
 
     // Track geometry of desktop nav items for the draggable liquid water-droplet pill
     const trackRef = useRef<HTMLDivElement>(null);
@@ -67,8 +69,22 @@ export function NavBar() {
     const dropScaleX = useSpring(rawScaleX, { stiffness: 260, damping: 18 });
     const dropScaleY = useSpring(rawScaleY, { stiffness: 260, damping: 18 });
 
-    const { scrollYProgress } = useScroll();
+    const { scrollY, scrollYProgress } = useScroll();
     const progress = useSpring(scrollYProgress, { stiffness: 260, damping: 32, restDelta: 0.001 });
+    const lastScrollRef = useRef(0);
+
+    // Smart hide/show navbar: hides softly on scroll down, springs back on scroll up
+    useMotionValueEvent(scrollY, "change", (latest) => {
+        if (isOpen || dragging || performance.now() < scrollLockUntilRef.current) {
+            setHidden(false);
+            lastScrollRef.current = latest;
+            return;
+        }
+        const delta = latest - lastScrollRef.current;
+        if (latest < 110 || delta < -8) setHidden(false);
+        else if (delta > 10 && latest > 160) setHidden(true);
+        lastScrollRef.current = latest;
+    });
 
     const snapDropletTo = useCallback(
         (id: string, stretch = true) => {
@@ -244,8 +260,10 @@ export function NavBar() {
                 className="fixed inset-x-0 top-0 h-[2px] origin-left bg-linear-to-r from-apple-electric via-apple-azure to-apple-amber opacity-85"
             />
 
-            <nav
+            <motion.nav
                 aria-label="Primary"
+                animate={reduce ? undefined : { y: hidden ? -110 : 0, opacity: hidden ? 0.8 : 1 }}
+                transition={{ type: "spring", stiffness: 280, damping: 30, mass: 0.75 }}
                 className="liquid-pill pointer-events-auto relative flex w-full max-w-5xl items-center justify-between gap-2 rounded-full p-1.5 pl-2.5"
             >
                 <a
@@ -374,7 +392,7 @@ export function NavBar() {
                         )}
                     </button>
                 </div>
-            </nav>
+            </motion.nav>
 
             {/* Mobile liquid glass drawer */}
             <AnimatePresence>

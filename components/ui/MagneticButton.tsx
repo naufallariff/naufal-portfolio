@@ -10,10 +10,10 @@ type MagneticProps = {
 };
 
 /**
- * Subtle magnetic spring wrapper for primary CTAs.
- * Active strictly on mouse pointers when reduced motion is off.
+ * Magnetic specular spring wrapper for primary CTAs.
+ * Pulls gently toward mouse pointer with tactile spring press feedback.
  */
-export function Magnetic({ children, className = "", strength = 6 }: MagneticProps) {
+export function Magnetic({ children, className = "", strength = 7 }: MagneticProps) {
     const ref = useRef<HTMLDivElement>(null);
     const reduce = useReducedMotion();
 
@@ -25,15 +25,21 @@ export function Magnetic({ children, className = "", strength = 6 }: MagneticPro
     const onPointerMove = (e: PointerEvent<HTMLDivElement>) => {
         if (e.pointerType !== "mouse" || reduce || !ref.current) return;
         const r = ref.current.getBoundingClientRect();
-        const nx = ((e.clientX - r.left) / r.width) * 2 - 1;
-        const ny = ((e.clientY - r.top) / r.height) * 2 - 1;
+        const px = e.clientX - r.left;
+        const py = e.clientY - r.top;
+        const nx = (px / r.width) * 2 - 1;
+        const ny = (py / r.height) * 2 - 1;
         mx.set(nx * strength);
         my.set(ny * strength);
+        ref.current.style.setProperty("--mx", `${px}px`);
+        ref.current.style.setProperty("--my", `${py}px`);
+        ref.current.style.setProperty("--sheen-o", "1");
     };
 
     const onPointerLeave = () => {
         mx.set(0);
         my.set(0);
+        ref.current?.style.setProperty("--sheen-o", "0");
     };
 
     return (
@@ -41,8 +47,10 @@ export function Magnetic({ children, className = "", strength = 6 }: MagneticPro
             ref={ref}
             onPointerMove={onPointerMove}
             onPointerLeave={onPointerLeave}
+            whileTap={reduce ? undefined : { scale: 0.94 }}
+            transition={{ type: "spring", stiffness: 420, damping: 24 }}
             style={reduce ? undefined : { x, y }}
-            className={`inline-flex ${className}`}
+            className={`liquid-sheen inline-flex rounded-full ${className}`}
         >
             {children}
         </motion.div>
