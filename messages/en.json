@@ -1,7 +1,7 @@
 {
     "Meta": {
         "title": "Muhammad Naufal Arif",
-        "description": "Muhammad Naufal Arif: data annotation, data QA and selected web projects."
+        "description": "Data annotation, 3D LiDAR QA, and full-stack web engineering by Muhammad Naufal Arif."
     },
     "Navigation": {
         "home": "Home",
@@ -15,24 +15,24 @@
         "menu": "Menu"
     },
     "Hero": {
-        "badge": "Open to new opportunities",
+        "badge": "Available for new roles",
         "name": "Muhammad Naufal Arif",
-        "role": "Data annotation & web development",
-        "about": "I am an Information Systems graduate based in Tangerang. From February to September 2026, I worked on 4D annotation, 3D point cloud labeling and data QA. I also build websites and applications, including tools used by Uwais Telur.",
-        "btnExplore": "View experience",
+        "role": "Data annotation, QA & web engineering",
+        "about": "Information Systems graduate based in Tangerang. From February to September 2026, I handled 4D traffic annotation, 3D LiDAR point cloud labeling, and data QA. I also ship web and desktop software used daily by Uwais Telur.",
+        "btnExplore": "Explore experience",
         "btnDownload": "Updated resume in preparation"
     },
     "Metrics": {
         "items": {
             "qa": {
-                "title": "Specialization",
+                "title": "Core focus",
                 "value": "Data QA",
-                "description": "Checking object labels, boundaries and tracking IDs against annotation guidelines."
+                "description": "Auditing object labels, boundaries, and tracking IDs against strict annotation guidelines."
             },
             "web": {
-                "title": "Web Development",
+                "title": "Engineering",
                 "value": "Full-Stack",
-                "description": "Building applications from the server side to the interface."
+                "description": "Shipping reliable applications from database and backend logic down to crisp interfaces."
             },
             "gpa": {
                 "title": "Education",
@@ -43,43 +43,43 @@
     },
     "Experience": {
         "sectionTag": "Experience",
-        "sectionTitle": "Work Experience",
+        "sectionTitle": "Work history",
         "jobs": [
             {
                 "role": "Application & website developer",
                 "company": "Uwais Telur",
                 "period": "Dec 2026",
-                "description": "Completed and handed over the second stage: a desktop POS built with Tauri, Rust, React and SQLite, a business landing page, and a release website. These serve Uwais Telur. An earlier Node.js prototype was part of my academic work."
+                "description": "Completed and handed over stage two: an offline desktop POS built with Tauri, Rust, React, and SQLite, a bilingual business landing page, and a release website serving Uwais Telur. An earlier Node.js prototype was built as academic coursework."
             },
             {
                 "role": "Data QA Specialist - Semantic OCC",
                 "company": "PT Daligent Solusi Indonesia (KUPU)",
                 "period": "May 2026 - Sep 2026",
-                "description": "I reviewed labeled 3D LiDAR point clouds, checked object categories and boundaries, and gave annotators feedback on errors against the project guidelines."
+                "description": "Reviewed labeled 3D LiDAR point clouds, audited object categories and boundaries, and wrote clear corrective feedback for annotators against project guidelines."
             },
             {
                 "role": "Data Annotator - Semantic OCC",
                 "company": "PT Daligent Solusi Indonesia (KUPU)",
                 "period": "Mar 2026 - May 2026",
-                "description": "I labeled objects in 3D LiDAR point clouds and checked boundaries to keep points from different categories separate."
+                "description": "Labeled objects inside 3D LiDAR point clouds and checked spatial boundaries so points from separate categories stayed cleanly isolated."
             },
             {
                 "role": "Data Annotator - 4D Traffic Sign",
                 "company": "PT Daligent Solusi Indonesia (KUPU)",
                 "period": "Feb 2026 - Mar 2026",
-                "description": "I annotated traffic signs and dynamic objects with bounding boxes across frames, keeping object IDs consistent."
+                "description": "Annotated traffic signs and moving objects with bounding boxes across frame sequences while keeping tracking IDs consistent."
             },
             {
                 "role": "Internal Audit Administrator",
                 "company": "PT Panca Mitra Prima Sejahtera",
                 "period": "Nov 2025 - Jan 2026",
-                "description": "Before moving into tech, I worked in operations. I checked company documents against records and monitored stock movement across branches. It trained me to spot discrepancies early."
+                "description": "Worked in operations prior to moving into tech. Reconciled company documents against records and tracked stock movement across branches, sharpening early error detection."
             },
             {
                 "role": "Instructor and Academic Administrator",
                 "company": "Pondok Pesantren Ibnu Jauzi",
                 "period": "2018 - 2021",
-                "description": "I taught Arabic grammar (nahwu and sharaf) and handled academic administration. Teaching taught me to explain complicated things in simple terms."
+                "description": "Taught Arabic grammar (nahwu and sharaf) and managed academic records, building the habit of explaining complex rules clearly."
             }
         ],
         "showMore": "Show {count} more",
@@ -87,18 +87,18 @@
     },
     "Gallery": {
         "sectionTag": "Projects",
-        "sectionTitle": "Selected Projects",
+        "sectionTitle": "Selected work",
         "explore": "View project",
-        "filterAll": "All Projects",
+        "filterAll": "All",
         "filterAI": "AI & Data QA",
-        "filterWeb": "Web Engineering",
+        "filterWeb": "Web",
         "filterUIUX": "UI/UX",
-        "filterData": "Data & Systems",
+        "filterData": "Systems",
         "projects": {
             "uwais": {
                 "title": "Uwais Telur desktop POS",
                 "category": "Uwais Telur project",
-                "desc": "Delivered December 2026. An offline desktop app for sales, purchases and inventory, built with Tauri, Rust, React and SQLite. Screenshots show desktop v2.0.0 with synthetic demo data.",
+                "desc": "Delivered December 2026. Offline desktop app for sales, purchasing, and inventory built with Tauri, Rust, React, and SQLite. Screenshots show v2.0.0 with synthetic demo data.",
                 "tags": [
                     "Tauri",
                     "Rust",
@@ -109,7 +109,7 @@
             "uwaisWebsite": {
                 "title": "Uwais Telur website",
                 "category": "Business website",
-                "desc": "A bilingual landing page and egg catalog with WhatsApp inquiries and a map. Delivered December 2026 alongside the desktop POS and release website.",
+                "desc": "Bilingual landing page and egg catalog with direct WhatsApp inquiries and location map. Delivered December 2026 alongside the desktop POS and release page.",
                 "tags": [
                     "HTML",
                     "CSS",
@@ -141,45 +141,45 @@
     },
     "Stack": {
         "sectionTag": "Tools",
-        "sectionTitle": "Tools I Use",
+        "sectionTitle": "Tools & workflow",
         "ai": {
             "title": "Data annotation & QA",
-            "desc": "3D LiDAR mapping, semantic segmentation, bounding box tracking, and data quality audits."
+            "desc": "3D LiDAR point cloud mapping, semantic segmentation, bounding box tracking, and systematic quality audits."
         },
         "web": {
-            "title": "Web Development",
+            "title": "Web engineering",
             "desc": "TypeScript, React, Next.js, Node.js, and Laravel."
         },
         "data": {
-            "title": "Storage and Deployment",
+            "title": "Data & deployment",
             "desc": "MySQL, PostgreSQL, SQLite, Git, and Vercel."
         },
         "cert": {
-            "title": "Workflow",
-            "desc": "Following guidelines, documenting findings and giving clear feedback. English: B1–B2."
+            "title": "Working style",
+            "desc": "Following strict guidelines, documenting edge cases clearly, and giving direct feedback. English: B1–B2."
         }
     },
     "Certifications": {
         "sectionTag": "Learning",
         "sectionTitle": "Certifications",
         "items": {
-            "ibm": "Code Generation with IBM Granite - IBM SkillsBuild",
-            "gamelab": "Backend Developer Bootcamp - Gamelab Indonesia",
-            "infinite": "Web Development Study - Infinite Learning"
+            "ibm": "Code Generation with IBM Granite — IBM SkillsBuild",
+            "gamelab": "Backend Developer Bootcamp — Gamelab Indonesia",
+            "infinite": "Web Development Study — Infinite Learning"
         },
         "issued": "Issued"
     },
     "Footer": {
-        "headline": "Get in touch by email.",
+        "headline": "Start a conversation.",
         "emailText": "Send an email",
         "rights": "© 2026 Muhammad Naufal Arif. All rights reserved.",
         "location": "Tangerang, Indonesia",
         "copied": "Copied to clipboard",
-        "studioText": "More project work at Fyuraa Studio"
+        "studioText": "More project work at ShelfUI"
     },
     "NotFound": {
         "title": "Page not found",
-        "description": "The page you are looking for does not exist or has moved.",
+        "description": "This page does not exist or has been moved.",
         "back": "Back to home"
     }
 }

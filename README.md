@@ -14,12 +14,13 @@ A high-performance, fluid, and responsive personal portfolio web application des
 
 ## ✨ Key Features
 
-* **🍏 Apple-Inspired Interface:** Fluid spring animations, translucent glassmorphism (`backdrop-filter`), optical type tracking, and physical interaction feedback (`apple-active-scale`).
-* **✈️ Hardware-Accelerated Ambient Canvas:** Custom SVG wave path generation and paper plane loop driven via GPU transforms without triggering React render cycles.
-* **🌐 Internationalization (i18n):** Native multi-language routing (`en` / `id`) powered by `next-intl`.
-* **🌓 Dynamic Theme Switching:** Instant Light/Dark mode toggling using `next-themes` with zero flash on initial load (*FOUC-free*).
-* **♿️ Accessible & Vestibular-Safe:** Full compliance with `prefers-reduced-motion` and keyboard accessibility standards.
-* **⚡️ Optimized Performance:** Server Components, image optimization via `next/image`, and automated Tailwind CSS v4 utility purging.
+* **🍏 Optical Liquid Glass Interface:** Tuned glassmorphism (`backdrop-filter`), specular rim reflections, pointer-tracked radial sheen (`LiquidCard`), concentric radii, and physical `0.96` active press feedback.
+* **✨ Full 2.5D Parallax Hero:** Transparent portrait cutout floating across multi-plane scroll & pointer depth layers with dual-tone azure/amber lighting matching the subject.
+* **💎 GPU-Composited Caustic Backdrop:** Pure `transform3d` drifting radial light fields (`AmbientBackground`) that pause automatically when the browser tab is hidden—replacing heavy SVG mask loops.
+* **🔷 Custom Personal Monogram:** Geometric NA ribbon SVG logo (`BrandMark`) used across navigation, footer, and generated app/apple icons.
+* **🌐 Internationalization (i18n):** Native multi-language routing (`en` / `id`) powered by `next-intl` with `Plus Jakarta Sans` typography via `next/font/google`.
+* **🌓 Dynamic Theme Switching:** FOUC-free Light/Dark toggling with transition suppression so colors never smear.
+* **♿️ Accessible & Reduced-Motion Safe:** Full `<MotionConfig reducedMotion="user">` compliance, visible keyboard focus rings, and touch-safe `@media (hover: hover)` gating.
 
 ---
 

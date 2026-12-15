@@ -9,10 +9,14 @@ for (const locale of ['en', 'id']) {
     const qa = messages.Experience.jobs.find(job => job.role.includes('QA'));
     assert.match(qa.period, /Sep 2026/);
     assert.deepEqual(Object.keys(messages.Gallery.projects), ['uwais', 'uwaisWebsite']);
+    assert.match(messages.Footer.studioText, /ShelfUI/);
+    assert.doesNotMatch(messages.Footer.studioText, /Fyuraa Studio/i);
 }
 
 const footer = readFileSync('components/sections/Footer.tsx', 'utf8');
 assert.ok(footer.includes('mailto:'));
+assert.ok(footer.includes('https://shelfui.pages.dev'));
+assert.ok(!footer.includes('fyuraa-studio'));
 const hero = readFileSync('components/sections/Hero.tsx', 'utf8');
 assert.ok(hero.includes('disabled'));
 assert.ok(!existsSync('public/docs/cv-muhammad-naufal-arif.pdf'));

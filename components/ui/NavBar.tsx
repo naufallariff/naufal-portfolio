@@ -1,28 +1,25 @@
 "use client";
 
-import { useState, useEffect, useRef, useCallback } from "react";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { useState, useEffect, useCallback, useSyncExternalStore } from "react";
+import { motion, AnimatePresence, useScroll, useSpring, useReducedMotion } from "framer-motion";
 import { useTheme } from "next-themes";
 import { usePathname, useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { Moon, Sun, Globe, Briefcase, Terminal, Award, Mail, Menu, X } from "lucide-react";
-
-const BRAND = "Naufal Arif";
-const SPRING = { type: "spring", stiffness: 280, damping: 34, mass: 0.9 } as const;
-const REDUCED = { duration: 0.01 } as const;
-const HIDE_AFTER_Y = 120;
-const DIRECTION_MIN = 6;
-const LEAVE_DELAY = 350;
+import { Moon, Sun, Globe, Menu, X } from "lucide-react";
+import { BrandMark } from "./BrandMark";
 
 const NAV_ITEMS = [
-    { id: "journey", icon: Briefcase, href: "#journey" },
-    { id: "stack", icon: Terminal, href: "#stack" },
-    { id: "certs", icon: Award, href: "#certifications" },
-    { id: "contact", icon: Mail, href: "#contact" },
+    { id: "journey", href: "#journey" },
+    { id: "gallery", href: "#gallery" },
+    { id: "stack", href: "#stack" },
+    { id: "certs", href: "#certifications" },
+    { id: "contact", href: "#contact" },
 ] as const;
 
 const ICON_BTN =
-    "flex h-10 w-10 items-center justify-center rounded-full text-slate-700 transition-colors hover:bg-black/5 apple-active-scale dark:text-slate-300 dark:hover:bg-white/10";
+    "liquid-press relative flex h-9 w-9 items-center justify-center rounded-full text-slate-700 hover:bg-black/5 dark:text-slate-300 dark:hover:bg-white/10";
+
+const SPRING_PILL = { type: "spring" as const, duration: 0.4, bounce: 0 };
 
 export function NavBar() {
     const { resolvedTheme, setTheme } = useTheme();
@@ -30,58 +27,45 @@ export function NavBar() {
     const router = useRouter();
     const t = useTranslations("Navigation");
     const reduce = useReducedMotion();
-    const transition = reduce ? REDUCED : SPRING;
 
+    const mounted = useSyncExternalStore(
+        () => () => {},
+        () => true,
+        () => false,
+    );
     const [isOpen, setIsOpen] = useState(false);
-    const [visible, setVisible] = useState(true);
+    const [activeId, setActiveId] = useState<string>("journey");
 
-    const isOpenRef = useRef(false);
-    const hoverRef = useRef(false);
-    const lastYRef = useRef(0);
-    const timerRef = useRef(0);
+    const { scrollYProgress } = useScroll();
+    const progress = useSpring(scrollYProgress, { stiffness: 260, damping: 32, restDelta: 0.001 });
 
-    const shown = visible || isOpen;
+    // Track active section smoothly via IntersectionObserver
+    useEffect(() => {
+        const ids = ["home", "journey", "gallery", "stack", "certifications", "contact"];
+        const elements = ids
+            .map((id) => document.getElementById(id))
+            .filter((el): el is HTMLElement => Boolean(el));
+        if (!elements.length) return;
 
-    const show = useCallback(() => {
-        window.clearTimeout(timerRef.current);
-        setVisible(true);
+        const observer = new IntersectionObserver(
+            (entries) => {
+                const visible = entries
+                    .filter((entry) => entry.isIntersecting)
+                    .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+                if (!visible.length) return;
+                const id = visible[0].target.id;
+                if (id === "certifications") setActiveId("certs");
+                else if (id === "home") setActiveId("");
+                else setActiveId(id);
+            },
+            { rootMargin: "-35% 0px -45% 0px", threshold: [0.1, 0.35, 0.6] },
+        );
+
+        for (const el of elements) observer.observe(el);
+        return () => observer.disconnect();
     }, []);
 
-    const hide = useCallback(() => {
-        if (hoverRef.current || isOpenRef.current) return;
-        setVisible(false);
-    }, []);
-
-    useEffect(() => {
-        isOpenRef.current = isOpen;
-    }, [isOpen]);
-
-    // Scroll naik = tampil, turun = sembunyi. Dibatch per frame.
-    useEffect(() => {
-        let frame = 0;
-
-        const onScroll = () => {
-            if (frame) return;
-            frame = requestAnimationFrame(() => {
-                frame = 0;
-                const y = window.scrollY;
-                const delta = y - lastYRef.current;
-                lastYRef.current = y;
-
-                if (y < HIDE_AFTER_Y || delta < -DIRECTION_MIN) show();
-                else if (delta > DIRECTION_MIN) hide();
-            });
-        };
-
-        window.addEventListener("scroll", onScroll, { passive: true });
-        return () => {
-            window.removeEventListener("scroll", onScroll);
-            cancelAnimationFrame(frame);
-            window.clearTimeout(timerRef.current);
-        };
-    }, [show, hide]);
-
-    // Escape menutup menu mobile
+    // Escape closes mobile drawer
     useEffect(() => {
         if (!isOpen) return;
         const onKey = (e: KeyboardEvent) => {
@@ -91,132 +75,170 @@ export function NavBar() {
         return () => window.removeEventListener("keydown", onKey);
     }, [isOpen]);
 
-    const onEnter = () => {
-        hoverRef.current = true;
-        show();
+    // Suppress CSS transitions during theme switch so colors never smear
+    const toggleTheme = useCallback(() => {
+        const root = document.documentElement;
+        root.classList.add("theme-switching");
+        setTheme(resolvedTheme === "dark" ? "light" : "dark");
+        void root.offsetHeight;
+        requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+                root.classList.remove("theme-switching");
+            });
+        });
+    }, [resolvedTheme, setTheme]);
+
+    const currentLocale = pathname?.startsWith("/id") ? "id" : "en";
+    const nextLocale = currentLocale === "id" ? "en" : "id";
+
+    const switchLanguage = () => {
+        const target = pathname ? pathname.replace(/^\/(en|id)/, `/${nextLocale}`) : `/${nextLocale}`;
+        router.push(target);
+        setIsOpen(false);
     };
 
-    const onLeave = () => {
-        hoverRef.current = false;
-        if (window.scrollY < HIDE_AFTER_Y || isOpenRef.current) return;
-        window.clearTimeout(timerRef.current);
-        timerRef.current = window.setTimeout(hide, LEAVE_DELAY);
-    };
-
-    const toggleLocale = () => {
-        const next = /^\/id(\/|$)/.test(pathname) ? "en" : "id";
-        router.replace(pathname.replace(/^\/(en|id)(?=\/|$)/, `/${next}`));
-    };
+    const isDark = mounted && resolvedTheme === "dark";
 
     return (
-        <>
-            {/* Pemicu tak terlihat di tepi atas untuk desktop */}
-            <div
+        <header className="pointer-events-none fixed inset-x-0 top-0 z-50 flex flex-col items-center px-4 pt-4 md:pt-5">
+            {/* Optical scroll progress hairline */}
+            <motion.div
                 aria-hidden
-                onPointerEnter={show}
-                className="fixed inset-x-0 top-0 z-40 hidden h-6 md:block"
+                style={{ scaleX: progress }}
+                className="fixed inset-x-0 top-0 h-[2px] origin-left bg-linear-to-r from-apple-electric via-apple-azure to-apple-amber opacity-85"
             />
 
-            {/* Wrapper: centering lewat flex, bukan translate. Tidak menangkap klik. */}
-            <div className="pointer-events-none fixed inset-x-0 top-4 z-50 flex justify-center px-4">
-                <motion.header
-                    initial={false}
-                    animate={{ y: shown ? 0 : -140, opacity: shown ? 1 : 0, scale: shown ? 1 : 0.98 }}
-                    transition={transition}
-                    onPointerEnter={onEnter}
-                    onPointerLeave={onLeave}
-                    className={`w-full max-w-4xl will-change-transform ${shown ? "pointer-events-auto" : "pointer-events-none"
-                        }`}
+            <nav
+                aria-label="Primary"
+                className="liquid-pill pointer-events-auto relative flex w-full max-w-4xl items-center justify-between gap-2 rounded-full p-1.5 pl-3.5"
+            >
+                <a
+                    href="#home"
+                    onClick={() => setIsOpen(false)}
+                    className="liquid-press flex items-center gap-2.5 rounded-full py-1 pr-2 text-slate-900 dark:text-white"
+                    aria-label={t("home")}
                 >
-                    <nav className="apple-glass flex items-center justify-between rounded-full py-2.5 pl-2.5 pr-3 md:px-5 md:py-3">
-                        <a
-                            href="#home"
-                            aria-label={BRAND}
-                            className="flex items-center gap-2.5 rounded-full py-1 pl-1 pr-3 transition-colors hover:bg-black/5 apple-active-scale dark:hover:bg-white/10"
-                        >
-                            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-apple-navy-deep ring-1 ring-white/15 text-[11px] font-bold tracking-tight text-white">
-                                NA
-                            </span>
-                            <span className="hidden text-sm font-semibold tracking-tight text-slate-900 sm:block dark:text-white">
-                                {BRAND}
-                            </span>
-                        </a>
+                    <BrandMark className="h-6 w-6 text-slate-900 dark:text-white" />
+                    <span className="hidden text-sm font-semibold tracking-[-0.02em] sm:inline">
+                        Naufal Arif
+                    </span>
+                </a>
 
-                        <div className="hidden items-center gap-1 rounded-full bg-black/5 p-1 md:flex dark:bg-white/5">
-                            {NAV_ITEMS.map((item) => (
-                                <a
-                                    key={item.id}
-                                    href={item.href}
-                                    className="rounded-full px-4 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-white/70 hover:text-apple-electric dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white"
-                                >
-                                    {t(item.id)}
-                                </a>
-                            ))}
-                        </div>
-
-                        <div className="flex items-center gap-1">
-                            <button
-                                type="button"
-                                onClick={toggleLocale}
-                                className={ICON_BTN}
-                                title={t("switchLang")}
-                                aria-label={t("switchLang")}
+                {/* Desktop navigation with sliding liquid active pill */}
+                <div className="hidden items-center gap-0.5 md:flex">
+                    {NAV_ITEMS.map((item) => {
+                        const active = activeId === item.id;
+                        return (
+                            <a
+                                key={item.id}
+                                href={item.href}
+                                className={`liquid-press relative rounded-full px-3.5 py-1.5 text-xs font-medium ${
+                                    active
+                                        ? "text-slate-900 dark:text-white"
+                                        : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+                                }`}
                             >
-                                <Globe className="h-4 w-4" />
-                            </button>
+                                {active && (
+                                    <motion.span
+                                        layoutId="nav-active-pill"
+                                        transition={reduce ? { duration: 0 } : SPRING_PILL}
+                                        className="absolute inset-0 -z-10 rounded-full bg-black/[0.06] shadow-[inset_0_1px_0_rgba(255,255,255,0.6)] dark:bg-white/[0.12] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.18)]"
+                                    />
+                                )}
+                                {t(item.id)}
+                            </a>
+                        );
+                    })}
+                </div>
 
-                            <button
-                                type="button"
-                                onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
-                                className={ICON_BTN}
-                                title={t("toggleTheme")}
-                                aria-label={t("toggleTheme")}
+                {/* Controls */}
+                <div className="flex items-center gap-1">
+                    <button
+                        type="button"
+                        onClick={switchLanguage}
+                        aria-label={t("switchLang")}
+                        className="liquid-press inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-xs font-semibold text-slate-700 hover:bg-black/5 dark:text-slate-300 dark:hover:bg-white/10"
+                    >
+                        <Globe className="h-3.5 w-3.5" strokeWidth={1.75} />
+                        <span className="uppercase">{currentLocale}</span>
+                    </button>
+
+                    <button
+                        type="button"
+                        onClick={toggleTheme}
+                        aria-label={t("toggleTheme")}
+                        className={ICON_BTN}
+                    >
+                        <AnimatePresence mode="wait" initial={false}>
+                            <motion.span
+                                key={isDark ? "sun" : "moon"}
+                                initial={reduce ? false : { opacity: 0, scale: 0.25, filter: "blur(4px)" }}
+                                animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
+                                exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.25, filter: "blur(4px)" }}
+                                transition={{ type: "spring", duration: 0.3, bounce: 0 }}
+                                className="flex items-center justify-center"
                             >
-                                <Sun className="hidden h-4 w-4 dark:block" />
-                                <Moon className="h-4 w-4 dark:hidden" />
-                            </button>
+                                {isDark ? (
+                                    <Sun className="h-4 w-4" strokeWidth={1.75} />
+                                ) : (
+                                    <Moon className="h-4 w-4" strokeWidth={1.75} />
+                                )}
+                            </motion.span>
+                        </AnimatePresence>
+                    </button>
 
-                            <button
-                                type="button"
-                                onClick={() => setIsOpen((v) => !v)}
-                                aria-expanded={isOpen}
-                                aria-label={t("menu")}
-                                className={`${ICON_BTN} md:hidden`}
-                            >
-                                {isOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
-                            </button>
-                        </div>
-                    </nav>
-                </motion.header>
-            </div>
+                    <button
+                        type="button"
+                        onClick={() => setIsOpen((v) => !v)}
+                        aria-expanded={isOpen}
+                        aria-label={t("menu")}
+                        className={`${ICON_BTN} md:hidden`}
+                    >
+                        {isOpen ? (
+                            <X className="h-4 w-4" strokeWidth={1.75} />
+                        ) : (
+                            <Menu className="h-4 w-4" strokeWidth={1.75} />
+                        )}
+                    </button>
+                </div>
+            </nav>
 
+            {/* Mobile liquid glass drawer */}
             <AnimatePresence>
                 {isOpen && (
                     <motion.div
-                        key="mobile-menu"
-                        initial={{ opacity: 0, y: -12, scale: 0.98 }}
+                        initial={reduce ? false : { opacity: 0, y: -8, scale: 0.97 }}
                         animate={{ opacity: 1, y: 0, scale: 1 }}
-                        exit={{ opacity: 0, y: -12, scale: 0.98 }}
-                        transition={transition}
-                        className="apple-glass fixed inset-x-4 top-20 z-40 rounded-4xl p-3 md:hidden"
+                        exit={reduce ? { opacity: 0 } : { opacity: 0, y: -8, scale: 0.97 }}
+                        transition={{ duration: 0.22, ease: [0.2, 0, 0, 1] }}
+                        className="liquid-glass pointer-events-auto mt-2.5 w-full max-w-sm origin-top overflow-y-auto overscroll-contain rounded-3xl p-2 md:hidden"
                     >
-                        {NAV_ITEMS.map((item) => {
-                            const Icon = item.icon;
-                            return (
-                                <a
-                                    key={item.id}
-                                    href={item.href}
-                                    onClick={() => setIsOpen(false)}
-                                    className="flex items-center gap-3 rounded-2xl px-4 py-3.5 text-base font-semibold text-slate-800 transition-colors hover:bg-black/5 dark:text-slate-200 dark:hover:bg-white/10"
-                                >
-                                    <Icon className="h-5 w-5 text-apple-electric" />
-                                    {t(item.id)}
-                                </a>
-                            );
-                        })}
+                        <ul className="relative z-10 flex flex-col gap-0.5">
+                            {NAV_ITEMS.map((item) => {
+                                const active = activeId === item.id;
+                                return (
+                                    <li key={item.id}>
+                                        <a
+                                            href={item.href}
+                                            onClick={() => setIsOpen(false)}
+                                            className={`liquid-press flex items-center justify-between rounded-2xl px-4 py-3 text-sm font-medium ${
+                                                active
+                                                    ? "bg-black/[0.06] text-slate-900 dark:bg-white/[0.1] dark:text-white"
+                                                    : "text-slate-700 hover:bg-black/5 dark:text-slate-300 dark:hover:bg-white/5"
+                                            }`}
+                                        >
+                                            <span>{t(item.id)}</span>
+                                            {active && (
+                                                <span className="h-1.5 w-1.5 rounded-full bg-apple-electric dark:bg-apple-azure" />
+                                            )}
+                                        </a>
+                                    </li>
+                                );
+                            })}
+                        </ul>
                     </motion.div>
                 )}
             </AnimatePresence>
-        </>
+        </header>
     );
 }

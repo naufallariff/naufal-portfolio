@@ -1,15 +1,17 @@
 # Portfolio update, December 2026
 
-The English and Indonesian pages now show the completed data annotation and data QA roles, the December 2026 Uwais Telur delivery, and two selected projects with actual screenshots. POS screenshots show desktop v2.0.0 with synthetic demo data. The business website image is a capture of the live Uwais Telur landing page.
+## Liquid Glass & 2.5D Hero Refactor
 
-Contact opens an email directly. Fyuraa Studio remains a secondary link. The resume download is unavailable while an updated public version is prepared; the old PDF is no longer served.
+The portfolio now uses a cohesive **optical Liquid Glass** visual system powered by `Plus Jakarta Sans` (`next/font/google`), tuned GPU-friendly frosted glass layers, pointer-tracked specular sheen (`LiquidCard`), and a paused-when-hidden caustic backdrop (`AmbientBackground`) replacing the heavy SVG mask animation loops.
 
-Next.js and eslint-config-next are pinned to 16.4.5, the compatible security patch documented in the [November security release](https://nextjs.org/blog/november-2026-security-release). The social image route follows the language layout metadata. Existing typography, colors, and motion are retained.
+The hero features a **full-width 2.5D parallax composition** driven by both damped pointer tracking and scroll depth, using a clean transparent cutout portrait (`public/images/profile/naufal-portrait.webp`, 77.5 KB, replacing the previous JPEG/WebP and raw PNG). A custom geometric **NA ribbon monogram** (`BrandMark`) powers the navbar, footer, `app/icon.tsx`, and `app/apple-icon.tsx`. Unused Next.js starter SVGs in `public/` have been removed.
 
-Local validation: content and asset tests, ESLint, TypeScript and production build. Production acceptance requires checking both language routes, their screenshot assets, social metadata and the unavailable resume URL after deployment.
+## Content & Links
 
-## Slideshow and image update
+The English and Indonesian pages show the completed data annotation and data QA roles, the December 2026 Uwais Telur delivery, and two selected projects with actual WebP screenshots. Contact opens an email directly. ShelfUI (`https://shelfui.pages.dev`) remains a secondary link. The resume download is unavailable while an updated public version is prepared.
 
-Both project cards now use swipeable screenshot slideshows with pause controls. Autoplay stops outside the viewport, in inactive tabs, during interaction, and when reduced motion is requested. Native scroll snapping replaces card layout/scale animations; moving cards use stable surfaces without backdrop blur. Each project has one website icon linking to its live website or release page.
+Next.js and `eslint-config-next` are pinned to `16.4.5`. Existing project slideshow interaction contracts and reduced-motion accessibility remain enforced.
 
-All served photos and screenshots use WebP. Screenshot conversion is lossless; the profile photo uses lossy WebP compression. Source asset size is reduced by 35% across seven used images. The landing slideshow includes actual captures of its product catalog and business section.
+## Validation
+
+Run `npm test`, `node .agents/content-contract.test.mjs`, `npm run lint`, `npx tsc --noEmit`, and `npm run build` before release.

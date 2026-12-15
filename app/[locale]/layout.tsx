@@ -1,12 +1,21 @@
 import type { Metadata } from "next";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations } from "next-intl/server";
+import { MotionConfig } from "framer-motion";
 import { Analytics } from "@vercel/analytics/next";
 
 import "../globals.css";
 import { ThemeProvider } from "../../components/ThemeProvider";
 import { NavBar } from "../../components/ui/NavBar";
 import { AmbientBackground } from "@/components/ui/AmbientBackground";
+
+const plusJakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-plus-jakarta",
+  display: "swap",
+});
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://naufalarif.vercel.app";
 const NAME = "Muhammad Naufal Arif";
@@ -69,7 +78,7 @@ export default async function RootLayout({
   const messages = await getMessages({ locale });
 
   return (
-    <html lang={locale} data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html lang={locale} className={plusJakarta.variable} data-scroll-behavior="smooth" suppressHydrationWarning>
       <body className="antialiased">
         <script
           type="application/ld+json"
@@ -77,9 +86,11 @@ export default async function RootLayout({
         />
         <NextIntlClientProvider locale={locale} messages={messages}>
           <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
-            <AmbientBackground />
-            <NavBar />
-            <main className="relative z-10 flex w-full flex-col items-center">{children}</main>
+            <MotionConfig reducedMotion="user">
+              <AmbientBackground />
+              <NavBar />
+              <main className="relative z-10 flex w-full flex-col items-center">{children}</main>
+            </MotionConfig>
           </ThemeProvider>
         </NextIntlClientProvider>
         <Analytics />

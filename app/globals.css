@@ -4,75 +4,103 @@
 
 @theme {
   --color-apple-electric: #3b82f6;
+  --color-apple-azure: #60a5fa;
+  --color-apple-amber: #f59e0b;
   --color-apple-navy: #1e3a8a;
   --color-apple-navy-deep: #172554;
-  --color-apple-midnight: #080c14;
+  --color-apple-midnight: #070a10;
+
+  --font-sans: var(--font-plus-jakarta), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 
   --radius-4xl: 2rem;
   --radius-5xl: 2.5rem;
 
   --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-fluid: cubic-bezier(0.2, 0, 0, 1);
 }
 
 @layer base {
   :root {
-    --bg: #e9eff7;
-    --fg: #0f172a;
-    --glass-top: rgba(255, 255, 255, 0.78);
-    --glass-bottom: rgba(255, 255, 255, 0.5);
-    --glass-edge: rgba(255, 255, 255, 0.95);
-    --glass-line: rgba(15, 23, 42, 0.08);
-    --glass-shadow: 0 24px 60px -28px rgba(15, 23, 42, 0.25);
-    --card-shadow: 0 6px 28px -10px rgba(15, 23, 42, 0.12);
+    --bg: #eef2f7;
+    --bg-elevated: #ffffff;
+    --fg: #0b1220;
+    --fg-muted: #475569;
+
+    /* Optical Liquid Glass (Light) */
+    --glass-top: rgba(255, 255, 255, 0.72);
+    --glass-bottom: rgba(255, 255, 255, 0.46);
+    --glass-edge: rgba(255, 255, 255, 0.94);
+    --glass-edge-soft: rgba(255, 255, 255, 0.55);
+    --glass-line: rgba(11, 18, 32, 0.09);
+    --glass-sheen: rgba(255, 255, 255, 0.65);
+    --glass-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.9) inset,
+      0 -1px 0 rgba(11, 18, 32, 0.04) inset,
+      0 18px 42px -24px rgba(15, 23, 42, 0.22),
+      0 4px 12px -4px rgba(15, 23, 42, 0.08);
+    --glass-shadow-hover:
+      0 1px 0 rgba(255, 255, 255, 0.96) inset,
+      0 26px 56px -22px rgba(15, 23, 42, 0.26),
+      0 6px 18px -6px rgba(59, 130, 246, 0.14);
+
+    /* Caustic Ambient Fields */
+    --caustic-blue: rgba(59, 130, 246, 0.20);
+    --caustic-amber: rgba(245, 158, 11, 0.14);
+    --caustic-indigo: rgba(99, 102, 241, 0.14);
+    --caustic-teal: rgba(14, 165, 233, 0.13);
   }
 
   .dark {
-    --bg: #080c14;
-    --fg: #e2e8f0;
-    --glass-top: rgba(30, 41, 59, 0.6);
-    --glass-bottom: rgba(15, 23, 42, 0.45);
-    --glass-edge: rgba(255, 255, 255, 0.2);
-    --glass-line: rgba(255, 255, 255, 0.08);
-    --glass-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.75);
-    --card-shadow: 0 6px 28px -10px rgba(0, 0, 0, 0.5);
+    --bg: #070a10;
+    --bg-elevated: #0f1624;
+    --fg: #edf2f9;
+    --fg-muted: #98a6bc;
+
+    /* Optical Liquid Glass (Dark) */
+    --glass-top: rgba(25, 34, 52, 0.56);
+    --glass-bottom: rgba(12, 18, 30, 0.42);
+    --glass-edge: rgba(255, 255, 255, 0.22);
+    --glass-edge-soft: rgba(255, 255, 255, 0.08);
+    --glass-line: rgba(255, 255, 255, 0.10);
+    --glass-sheen: rgba(255, 255, 255, 0.16);
+    --glass-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.18) inset,
+      0 -1px 0 rgba(255, 255, 255, 0.04) inset,
+      0 22px 50px -24px rgba(0, 0, 0, 0.72),
+      0 6px 16px -6px rgba(0, 0, 0, 0.45);
+    --glass-shadow-hover:
+      0 1px 0 rgba(255, 255, 255, 0.28) inset,
+      0 30px 64px -22px rgba(0, 0, 0, 0.8),
+      0 0 0 1px rgba(96, 165, 250, 0.22);
+
+    /* Caustic Ambient Fields */
+    --caustic-blue: rgba(59, 130, 246, 0.26);
+    --caustic-amber: rgba(245, 158, 11, 0.17);
+    --caustic-indigo: rgba(99, 102, 241, 0.16);
+    --caustic-teal: rgba(14, 165, 233, 0.14);
   }
 
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 7rem;
+    scroll-padding-top: 6.5rem;
   }
 
   body {
     background: var(--bg);
     color: var(--fg);
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
-    transition: background-color 0.5s var(--ease-apple), color 0.5s var(--ease-apple);
   }
 
-  /* Mesh warna statis agar efek kaca punya sesuatu untuk dibiaskan. Tanpa animasi, jadi murah. */
-  body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -11;
-    pointer-events: none;
-    background:
-      radial-gradient(60% 50% at 15% 10%, rgba(59, 130, 246, 0.16), transparent 70%),
-      radial-gradient(50% 45% at 85% 30%, rgba(99, 102, 241, 0.1), transparent 70%),
-      radial-gradient(55% 50% at 50% 100%, rgba(16, 185, 129, 0.07), transparent 70%);
-  }
-
-  .dark body::before {
-    background:
-      radial-gradient(60% 50% at 15% 10%, rgba(30, 58, 138, 0.35), transparent 70%),
-      radial-gradient(50% 45% at 85% 30%, rgba(99, 102, 241, 0.12), transparent 70%),
-      radial-gradient(55% 50% at 50% 100%, rgba(16, 185, 129, 0.06), transparent 70%);
+  /* Suppress transitions cleanly during theme toggles */
+  .theme-switching *,
+  .theme-switching *::before,
+  .theme-switching *::after {
+    transition-duration: 0ms !important;
   }
 
   @media (prefers-reduced-motion: reduce) {
-
     *,
     *::before,
     *::after {
@@ -84,19 +112,142 @@
   }
 }
 
-@layer utilities {
+/* Smooth GPU-composited caustic drift keyframes */
+@keyframes caustic-drift-a {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(6vw, 4vh, 0) scale(1.08);
+  }
+}
 
-  /* Stable surfaces: no backdrop blur, masks or animated shadows on moving cards. */
+@keyframes caustic-drift-b {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-5vw, -3vh, 0) scale(1.1);
+  }
+}
+
+@keyframes caustic-drift-c {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(4vw, -5vh, 0) scale(0.95);
+  }
+}
+
+@layer utilities {
+  /* Core Apple Liquid Glass surface — tuned blur for 60fps mobile compositing */
+  .liquid-glass {
+    position: relative;
+    isolation: isolate;
+    background: linear-gradient(155deg, var(--glass-top) 0%, var(--glass-bottom) 100%);
+    -webkit-backdrop-filter: blur(18px) saturate(165%);
+    backdrop-filter: blur(18px) saturate(165%);
+    border: 1px solid var(--glass-line);
+    box-shadow: var(--glass-shadow);
+  }
+
+  /* Specular rim refraction along top-left & bottom-right edge */
+  .liquid-glass::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(
+      140deg,
+      var(--glass-edge) 0%,
+      transparent 28%,
+      transparent 72%,
+      var(--glass-edge-soft) 100%
+    );
+    opacity: 0.42;
+    mix-blend-mode: overlay;
+    z-index: 0;
+  }
+
+  /* Dynamic pointer-tracked specular sheen (activated via LiquidCard CSS vars) */
+  .liquid-sheen {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .liquid-sheen::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: var(--sheen-o, 0);
+    background: radial-gradient(
+      420px circle at var(--mx, 50%) var(--my, 50%),
+      var(--glass-sheen),
+      transparent 62%
+    );
+    transition: opacity 260ms var(--ease-fluid);
+    z-index: 1;
+  }
+
+  /* Elevated capsule pill surface */
+  .liquid-pill {
+    position: relative;
+    background: linear-gradient(160deg, var(--glass-top), var(--glass-bottom));
+    -webkit-backdrop-filter: blur(20px) saturate(175%);
+    backdrop-filter: blur(20px) saturate(175%);
+    border: 1px solid var(--glass-line);
+    box-shadow: var(--glass-shadow);
+  }
+
+  /* Interactive press feedback — exact 0.96 scale, excludes disabled controls */
+  .liquid-press {
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      scale 150ms var(--ease-fluid),
+      opacity 150ms var(--ease-fluid),
+      color 150ms var(--ease-fluid),
+      background-color 150ms var(--ease-fluid),
+      border-color 150ms var(--ease-fluid),
+      box-shadow 220ms var(--ease-fluid);
+  }
+
+  .liquid-press:not(:disabled):active {
+    scale: 0.96;
+  }
+
+  .liquid-press:disabled {
+    cursor: not-allowed;
+    opacity: 0.62;
+  }
+
+  @media (hover: hover) {
+    .liquid-hover:hover {
+      box-shadow: var(--glass-shadow-hover);
+      border-color: rgba(96, 165, 250, 0.28);
+    }
+  }
+
+  /* Keep project carousel surfaces crisp and stutter-free during horizontal scroll */
   .project-surface {
-    background: linear-gradient(155deg, #ffffff, #f1f5f9);
-    border: 1px solid #e2e8f0;
-    box-shadow: inset 0 1px 0 #ffffff;
+    background: linear-gradient(155deg, rgba(255, 255, 255, 0.92), rgba(241, 245, 249, 0.86));
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.95) inset,
+      0 14px 36px -20px rgba(15, 23, 42, 0.16);
   }
+
   .dark .project-surface {
-    background: linear-gradient(155deg, #111b31, #0b1423);
-    border-color: #293449;
-    box-shadow: inset 0 1px 0 #ffffff08;
+    background: linear-gradient(155deg, rgba(20, 29, 46, 0.92), rgba(10, 16, 28, 0.9));
+    border-color: rgba(255, 255, 255, 0.1);
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.12) inset,
+      0 18px 42px -22px rgba(0, 0, 0, 0.65);
   }
+
   .project-scroll {
     overflow-x: auto;
     scrollbar-width: none;
@@ -104,70 +255,118 @@
     cursor: grab;
     user-select: none;
   }
-  .project-scroll::-webkit-scrollbar { display: none; }
-  .project-scroll[data-dragging] { scroll-snap-type: none; cursor: grabbing; }
-  .project-card-track { scroll-padding-inline: 1.5rem; }
-  .project-slideshow { contain: paint; }
-  .project-image-track { display: flex; overscroll-behavior-x: contain; }
+
+  .project-scroll::-webkit-scrollbar {
+    display: none;
+  }
+
+  .project-scroll[data-dragging] {
+    scroll-snap-type: none;
+    cursor: grabbing;
+  }
+
+  .project-card-track {
+    scroll-padding-inline: 1.5rem;
+  }
+
+  .project-slideshow {
+    contain: paint;
+  }
+
+  .project-image-track {
+    display: flex;
+    overscroll-behavior-x: contain;
+  }
+
   .project-icon-link {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     width: 44px;
     height: 44px;
-    color: #475569;
+    color: var(--fg-muted);
     border-radius: 999px;
+    transition:
+      color 150ms var(--ease-fluid),
+      scale 150ms var(--ease-fluid),
+      background-color 150ms var(--ease-fluid);
   }
-  .dark .project-icon-link { color: #cbd5e1; }
-  .project-icon-link:hover { color: var(--color-apple-electric); }
-  .project-icon-link:focus-visible { outline: 2px solid var(--color-apple-electric); outline-offset: 2px; }
-  .project-scroll:focus-visible { outline: 2px solid var(--color-apple-electric); outline-offset: -2px; }
 
-  /* Liquid glass: isi gradasi, pantulan tepi atas, dan border gradasi lewat ::before */
+  .project-icon-link:not(:disabled):active {
+    scale: 0.96;
+  }
+
+  @media (hover: hover) {
+    .project-icon-link:hover {
+      color: var(--color-apple-electric);
+    }
+  }
+
+  .project-icon-link:focus-visible {
+    outline: 2px solid var(--color-apple-electric);
+    outline-offset: 2px;
+  }
+
+  .project-scroll:focus-visible {
+    outline: 2px solid var(--color-apple-electric);
+    outline-offset: -2px;
+  }
+
+  /* Pure black/white inset outline for content images (zero color fringe) */
+  .media-outline {
+    outline: 1px solid oklch(0 0 0 / 0.1);
+    outline-offset: -1px;
+  }
+
+  .dark .media-outline {
+    outline-color: oklch(1 0 0 / 0.1);
+  }
+
+  /* GPU caustic layers — pause cleanly when page is hidden */
+  .caustic-blob {
+    will-change: transform;
+    transform: translate3d(0, 0, 0);
+  }
+
+  .caustic-a {
+    animation: caustic-drift-a 24s ease-in-out infinite;
+  }
+
+  .caustic-b {
+    animation: caustic-drift-b 30s ease-in-out infinite;
+  }
+
+  .caustic-c {
+    animation: caustic-drift-c 27s ease-in-out infinite;
+  }
+
+  [data-paused="true"] .caustic-blob {
+    animation-play-state: paused;
+  }
+
+  /* Accessible focus ring across all interactive elements */
+  :is(a, button):focus-visible {
+    outline: 2px solid var(--color-apple-electric);
+    outline-offset: 2px;
+  }
+
+  /* Backward-compat alias for subtle legacy references */
   .apple-glass {
     position: relative;
     isolation: isolate;
-    background: linear-gradient(160deg, var(--glass-top), var(--glass-bottom));
-    -webkit-backdrop-filter: blur(28px) saturate(180%);
-    backdrop-filter: blur(28px) saturate(180%);
+    background: linear-gradient(155deg, var(--glass-top) 0%, var(--glass-bottom) 100%);
+    -webkit-backdrop-filter: blur(18px) saturate(165%);
+    backdrop-filter: blur(18px) saturate(165%);
     border: 1px solid var(--glass-line);
-    box-shadow: inset 0 1px 0 var(--glass-edge), var(--card-shadow);
+    box-shadow: var(--glass-shadow);
   }
 
-  .apple-glass::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    padding: 1px;
-    border-radius: inherit;
-    pointer-events: none;
-    background: linear-gradient(155deg, var(--glass-edge), transparent 38%, transparent 70%, var(--glass-line));
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-  }
-
-  /* Hover hanya mengubah shadow. Tidak pakai transform, agar tidak bentrok dengan animasi Framer */
-  .glass-lift {
-    transition: box-shadow 0.6s var(--ease-apple);
-  }
-
-  .glass-lift:hover {
-    box-shadow: inset 0 1px 0 var(--glass-edge), var(--glass-shadow);
-  }
-
-  .shadow-apple-glass {
-    box-shadow: inset 0 1px 0 var(--glass-edge), var(--glass-shadow);
-  }
-
-  /* Tekan: mengecil ke 97%. Transisi masuk cepat, lepas lebih lembut */
   .apple-active-scale {
-    transition: transform 200ms var(--ease-apple);
+    -webkit-tap-highlight-color: transparent;
+    transition: scale 150ms var(--ease-fluid);
   }
 
-  .apple-active-scale:active {
-    transform: scale(0.97);
-    transition-duration: 80ms;
+  .apple-active-scale:not(:disabled):active {
+    scale: 0.96;
   }
 }

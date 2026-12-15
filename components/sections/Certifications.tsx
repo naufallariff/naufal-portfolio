@@ -2,8 +2,9 @@
 
 import { motion, useReducedMotion } from "framer-motion";
 import { useTranslations } from "next-intl";
-import { Award, ArrowUpRight } from "lucide-react";
+import { Award } from "lucide-react";
 import { SectionHeader } from "../ui/SectionHeader";
+import { LiquidCard } from "../ui/LiquidCard";
 
 const ITEMS = [
     { key: "ibm", year: "2025" },
@@ -16,8 +17,8 @@ export function Certifications() {
     const reduce = useReducedMotion();
 
     return (
-        <section id="certifications" className="relative z-10 mx-auto w-full max-w-5xl px-6 pt-20 md:px-8 md:pt-28 pb-0">
-            <div className="flex flex-col gap-10 md:flex-row md:gap-16">
+        <section id="certifications" className="relative z-10 mx-auto w-full max-w-5xl scroll-mt-28 px-6 pt-24 md:px-8 md:pt-32">
+            <div className="flex flex-col gap-8 md:flex-row md:gap-14">
                 <div className="md:sticky md:top-32 md:w-1/3 md:self-start">
                     <SectionHeader tag={t("sectionTag")} title={t("sectionTitle")} align="left" />
                 </div>
@@ -26,26 +27,29 @@ export function Certifications() {
                     {ITEMS.map(({ key, year }, i) => (
                         <motion.li
                             key={key}
-                            initial={reduce ? false : { opacity: 0, y: 15 }}
+                            initial={reduce ? false : { opacity: 0, y: 14 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true, margin: "-30px" }}
-                            transition={{ type: "spring", damping: 26, stiffness: 120, delay: reduce ? 0 : i * 0.06 }}
-                            className="glass-lift apple-glass group flex items-center gap-5 rounded-3xl p-6 md:p-7"
+                            transition={{
+                                duration: 0.34,
+                                delay: reduce ? 0 : i * 0.06,
+                                ease: [0.22, 1, 0.36, 1],
+                            }}
                         >
-                            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-apple-electric/10 text-apple-electric">
-                                <Award className="h-6 w-6" strokeWidth={1.8} />
-                            </div>
+                            <LiquidCard className="flex items-center gap-4 rounded-3xl p-5 md:gap-5 md:p-6">
+                                <div className="relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-apple-electric/12 text-apple-electric dark:bg-apple-azure/15 dark:text-apple-azure">
+                                    <Award className="h-5 w-5" strokeWidth={1.75} />
+                                </div>
 
-                            <div className="min-w-0 flex-1">
-                                <h3 className="text-base font-semibold leading-snug text-slate-900 md:text-lg dark:text-white">
-                                    {t(`items.${key}`)}
-                                </h3>
-                                <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                                    {t("issued")} {year}
-                                </p>
-                            </div>
-
-                            <ArrowUpRight className="h-5 w-5 shrink-0 text-slate-400 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-apple-electric" />
+                                <div className="relative z-10 min-w-0 flex-1">
+                                    <h3 className="text-base font-semibold leading-snug tracking-[-0.015em] text-slate-900 md:text-lg dark:text-white">
+                                        {t(`items.${key}`)}
+                                    </h3>
+                                    <p className="mt-1 text-xs font-medium tabular-nums text-slate-500 dark:text-slate-400">
+                                        {t("issued")} {year}
+                                    </p>
+                                </div>
+                            </LiquidCard>
                         </motion.li>
                     ))}
                 </ul>
