@@ -13,6 +13,7 @@ import {
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { ArrowRight, ArrowUpRight, ChevronDown, Download, FileText } from "lucide-react";
+import { Magnetic } from "../ui/MagneticButton";
 
 const ENTER_EASE = [0.22, 1, 0.36, 1] as const;
 const SHELFUI_URL = "https://shelfui.pages.dev";
@@ -179,16 +180,18 @@ export function Hero() {
                     </motion.p>
 
                     <motion.div {...enter(0.3)} className="mt-9 flex flex-wrap items-center gap-3">
-                        <a
-                            href="#contact"
-                            className="liquid-press group inline-flex items-center gap-2 rounded-full bg-slate-900 px-6 py-3.5 text-sm font-semibold text-white shadow-[0_12px_30px_-10px_rgba(15,23,42,0.5)] hover:opacity-92 md:text-base dark:bg-white dark:text-slate-900 dark:shadow-[0_12px_32px_-10px_rgba(255,255,255,0.24)]"
-                        >
-                            <span>{t("btnExplore")}</span>
-                            <ArrowRight
-                                className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
-                                strokeWidth={2}
-                            />
-                        </a>
+                        <Magnetic>
+                            <a
+                                href="#contact"
+                                className="liquid-press group inline-flex items-center gap-2 rounded-full bg-slate-900 px-6 py-3.5 text-sm font-semibold text-white shadow-[0_12px_30px_-10px_rgba(15,23,42,0.5)] hover:opacity-92 md:text-base dark:bg-white dark:text-slate-900 dark:shadow-[0_12px_32px_-10px_rgba(255,255,255,0.24)]"
+                            >
+                                <span>{t("btnExplore")}</span>
+                                <ArrowRight
+                                    className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+                                    strokeWidth={2}
+                                />
+                            </a>
+                        </Magnetic>
 
                         <div ref={cvMenuRef} className="relative">
                             <button
@@ -206,6 +209,7 @@ export function Hero() {
                                 />
                             </button>
 
+                            {/* Separate absolute wrapper so .liquid-glass relative never pushes the trigger button up */}
                             <AnimatePresence>
                                 {cvOpen && (
                                     <motion.div
@@ -214,26 +218,28 @@ export function Hero() {
                                         animate={{ opacity: 1, y: 0, scale: 1 }}
                                         exit={reduce ? { opacity: 0 } : { opacity: 0, y: 4, scale: 0.97 }}
                                         transition={{ duration: 0.18, ease: [0.2, 0, 0, 1] }}
-                                        className="liquid-glass absolute left-0 top-full z-30 mt-2.5 w-64 origin-top-left rounded-2xl p-1.5"
+                                        className="absolute left-0 top-full z-40 mt-2.5 w-64 origin-top-left"
                                     >
-                                        {CV_OPTIONS.map((item) => (
-                                            <a
-                                                key={item.key}
-                                                role="menuitem"
-                                                href={item.href}
-                                                download
-                                                onClick={() => setCvOpen(false)}
-                                                className="liquid-press relative z-10 flex items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-700 hover:bg-black/5 hover:text-slate-900 dark:text-slate-200 dark:hover:bg-white/10 dark:hover:text-white"
-                                            >
-                                                <span className="flex items-center gap-2.5">
-                                                    <FileText className="h-4 w-4 text-apple-electric dark:text-apple-azure" strokeWidth={1.75} />
-                                                    <span>{t(item.key)}</span>
-                                                </span>
-                                                <span className="text-[11px] font-medium tabular-nums text-slate-500 dark:text-slate-400">
-                                                    {item.size}
-                                                </span>
-                                            </a>
-                                        ))}
+                                        <div className="liquid-glass rounded-2xl p-1.5">
+                                            {CV_OPTIONS.map((item) => (
+                                                <a
+                                                    key={item.key}
+                                                    role="menuitem"
+                                                    href={item.href}
+                                                    download
+                                                    onClick={() => setCvOpen(false)}
+                                                    className="liquid-press relative z-10 flex items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-700 hover:bg-black/5 hover:text-slate-900 dark:text-slate-200 dark:hover:bg-white/10 dark:hover:text-white"
+                                                >
+                                                    <span className="flex items-center gap-2.5">
+                                                        <FileText className="h-4 w-4 text-apple-electric dark:text-apple-azure" strokeWidth={1.75} />
+                                                        <span>{t(item.key)}</span>
+                                                    </span>
+                                                    <span className="text-[11px] font-medium tabular-nums text-slate-500 dark:text-slate-400">
+                                                        {item.size}
+                                                    </span>
+                                                </a>
+                                            ))}
+                                        </div>
                                     </motion.div>
                                 )}
                             </AnimatePresence>
@@ -263,7 +269,7 @@ export function Hero() {
                     >
                         <motion.div
                             style={reduce ? undefined : { y: subjectY }}
-                            className="relative aspect-square w-full [mask-image:radial-gradient(ellipse_78%_84%_at_50%_46%,black_58%,transparent_98%)]"
+                            className="relative aspect-square w-full"
                         >
                             <Image
                                 src="/images/profile/naufal-portrait-v2.webp"
@@ -272,7 +278,7 @@ export function Hero() {
                                 priority
                                 unoptimized
                                 sizes="(min-width: 1024px) 540px, (min-width: 640px) 440px, 380px"
-                                className="select-none object-contain object-bottom"
+                                className="select-none object-contain object-bottom contrast-[1.06] saturate-[1.06]"
                                 draggable={false}
                             />
                         </motion.div>

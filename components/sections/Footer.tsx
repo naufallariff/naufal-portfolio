@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { Mail, ArrowUpRight } from "lucide-react";
 import { LiquidCard } from "../ui/LiquidCard";
 import { BrandMark } from "../ui/BrandMark";
+import { Magnetic } from "../ui/MagneticButton";
 
 const EMAIL = "naufalarif09@gmail.com";
 const LINKEDIN = "https://www.linkedin.com/in/muhammadnaufalarif/";
@@ -42,17 +43,19 @@ export function Footer() {
                     </p>
 
                     <div className="relative z-10 mt-9 flex w-full flex-col items-center justify-center gap-3.5 sm:flex-row">
-                        <a
-                            href={`mailto:${EMAIL}`}
-                            className="liquid-press group inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-slate-900 px-7 py-3.5 text-sm font-semibold text-white shadow-[0_12px_30px_-10px_rgba(15,23,42,0.55)] hover:opacity-92 sm:w-auto md:text-base dark:bg-white dark:text-slate-900"
-                        >
-                            <Mail className="h-4 w-4" strokeWidth={1.85} />
-                            <span>{t("emailText")}</span>
-                            <ArrowUpRight
-                                className="h-4 w-4 opacity-75 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                                strokeWidth={1.85}
-                            />
-                        </a>
+                        <Magnetic>
+                            <a
+                                href={`mailto:${EMAIL}`}
+                                className="liquid-press group inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-slate-900 px-7 py-3.5 text-sm font-semibold text-white shadow-[0_12px_30px_-10px_rgba(15,23,42,0.55)] hover:opacity-92 sm:w-auto md:text-base dark:bg-white dark:text-slate-900"
+                            >
+                                <Mail className="h-4 w-4" strokeWidth={1.85} />
+                                <span>{t("emailText")}</span>
+                                <ArrowUpRight
+                                    className="h-4 w-4 opacity-75 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                                    strokeWidth={1.85}
+                                />
+                            </a>
+                        </Magnetic>
 
                         <div className="flex gap-2.5">
                             <a
