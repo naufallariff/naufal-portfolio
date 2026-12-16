@@ -113,42 +113,48 @@
   }
 }
 
-/* ShelfUI exact staggered halftone dot-matrix canvas + subtle ambient drift */
-@keyframes shelfui-ambient-drift {
+/* Optical Topographic Contour Field (Option A) */
+@keyframes topo-drift {
+  0% {
+    transform: translate3d(-10%, -10%, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(-7%, -8%, 0) scale(1.045);
+  }
+}
+
+@keyframes topo-glow-drift {
   0% {
     transform: translate3d(0, 0, 0) scale(1);
   }
   100% {
-    transform: translate3d(-140px, 100px, 0) scale(1.14);
+    transform: translate3d(-120px, 84px, 0) scale(1.12);
   }
 }
 
-.shelfui-dot-bg {
+.topo-contour-bg {
   position: fixed;
   inset: 0;
   z-index: 0;
   pointer-events: none;
+  overflow: hidden;
   background-color: var(--bg);
-  background-image:
-    radial-gradient(circle, color-mix(in srgb, var(--fg) 15%, transparent) 1.1px, transparent 1.35px),
-    radial-gradient(circle, color-mix(in srgb, var(--accent) 24%, transparent) 1.4px, transparent 1.7px);
-  background-size: 28px 28px, 112px 112px;
-  background-position: 0 0, 14px 14px;
+  color: var(--fg);
 }
 
-.shelfui-dot-bg::before {
+.topo-contour-bg::before {
   content: "";
   position: absolute;
   inset: 0;
   background: radial-gradient(
-    560px circle at var(--mx) var(--my),
+    580px circle at var(--mx) var(--my),
     color-mix(in srgb, var(--accent) 13%, transparent),
     color-mix(in srgb, var(--emerald) 5%, transparent) 44%,
-    transparent 72%
+    transparent 74%
   );
 }
 
-.shelfui-dot-bg::after {
+.topo-contour-bg::after {
   content: "";
   position: absolute;
   width: 620px;
@@ -161,11 +167,17 @@
     color-mix(in srgb, var(--emerald) 14%, transparent),
     transparent 64%
   );
-  animation: shelfui-ambient-drift 14s ease-in-out infinite alternate;
+  animation: topo-glow-drift 16s ease-in-out infinite alternate;
   will-change: transform;
 }
 
-.shelfui-dot-bg[data-paused="true"]::after {
+.topo-layer {
+  animation: topo-drift 22s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.topo-contour-bg[data-paused="true"]::after,
+.topo-contour-bg[data-paused="true"] .topo-layer {
   animation-play-state: paused;
 }
 

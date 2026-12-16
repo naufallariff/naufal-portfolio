@@ -92,18 +92,45 @@ export function Timeline() {
             }`}
         >
             <div
-                className={`mx-auto w-full max-w-5xl px-6 md:px-8 ${
+                className={`mx-auto w-full max-w-5xl px-4 sm:px-6 md:px-8 ${
                     reduce ? "" : "md:sticky md:top-[max(5rem,calc(50vh-220px))] md:py-4"
                 }`}
             >
                 <SectionHeader tag={t("sectionTag")} title={t("sectionTitle")} />
 
-                {/* Horizontal connected timeline rail */}
-                <div className="mb-6 overflow-x-auto pb-2">
+                {/* Mobile compact stepper (zero horizontal scrollbar) */}
+                <div className="mb-4 flex items-center justify-between gap-3 md:hidden">
+                    <span className="text-xs font-semibold tabular-nums text-apple-electric dark:text-apple-azure">
+                        {current.period}
+                    </span>
+                    <div className="flex items-center gap-1.5" role="tablist" aria-label={t("sectionTitle")}>
+                        {jobs.map((job, idx) => {
+                            const active = idx === activeIndex;
+                            return (
+                                <button
+                                    key={job.role + job.company}
+                                    type="button"
+                                    role="tab"
+                                    aria-selected={active}
+                                    aria-label={`${job.role} (${job.period})`}
+                                    onClick={() => jumpToIndex(idx)}
+                                    className={`h-2 rounded-full transition-all duration-200 ${
+                                        active
+                                            ? "w-6 bg-apple-electric dark:bg-apple-azure"
+                                            : "w-2 bg-slate-300 dark:bg-slate-600"
+                                    }`}
+                                />
+                            );
+                        })}
+                    </div>
+                </div>
+
+                {/* Desktop horizontal connected timeline rail */}
+                <div className="mb-6 hidden md:block">
                     <div
                         role="tablist"
                         aria-label={t("sectionTitle")}
-                        className="relative flex min-w-[600px] items-start justify-between px-2 pt-3 md:min-w-0"
+                        className="relative flex items-start justify-between px-2 pt-3"
                     >
                         {/* Base timeline line */}
                         <span

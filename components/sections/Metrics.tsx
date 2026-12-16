@@ -22,7 +22,7 @@ export function Metrics() {
     const skewY = useTransform(smoothVelocity, [-1800, 1800], [-1.6, 1.6]);
 
     return (
-        <section className="relative z-10 mx-auto w-full max-w-5xl px-6 pt-4 md:px-8 md:pt-8">
+        <section className="relative z-10 mx-auto w-full max-w-5xl px-4 pt-4 sm:px-6 md:px-8 md:pt-8">
             <motion.div
                 style={reduce ? undefined : { skewY }}
                 className="grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-5"

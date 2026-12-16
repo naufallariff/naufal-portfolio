@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { useTranslations } from "next-intl";
 import { Award, Layers } from "lucide-react";
@@ -15,22 +15,32 @@ const ITEMS = [
 
 const SPRING_DECK = { type: "spring" as const, duration: 0.48, bounce: 0 };
 
+const subscribeDesktop = (cb: () => void) => {
+    const mq = window.matchMedia("(min-width: 768px)");
+    mq.addEventListener("change", cb);
+    return () => mq.removeEventListener("change", cb);
+};
+
 /**
  * Interactive Exploded Stacked Deck for Certifications.
- * Starts gently fanned on desktop to showcase layered Apple Liquid Glass depth,
- * and explodes smoothly into 3 side-by-side cards on hover, focus, or toggle click.
+ * Fanned and interactive strictly on desktop (>= 768px); stays cleanly aligned
+ * straight in a single column on mobile viewports.
  */
 export function Certifications() {
     const t = useTranslations("Certifications");
     const reduce = useReducedMotion();
+    const isDesktop = useSyncExternalStore(
+        subscribeDesktop,
+        () => window.matchMedia("(min-width: 768px)").matches,
+        () => false,
+    );
     const [spread, setSpread] = useState(false);
 
     return (
-        <section id="certifications" className="relative z-10 mx-auto mb-1 w-full max-w-5xl scroll-mt-24 px-6 pt-14 md:px-8 md:pt-20">
+        <section id="certifications" className="relative z-10 mx-auto mb-1 w-full max-w-5xl scroll-mt-24 px-4 pt-14 sm:px-6 md:px-8 md:pt-20">
             <SectionHeader tag={t("sectionTag")} title={t("sectionTitle")} />
 
-            {/* Mobile/tablet toggle or explicit desktop click cue */}
-            <div className="mb-8 flex justify-center">
+            <div className="mb-8 hidden justify-center md:flex">
                 <button
                     type="button"
                     aria-pressed={spread}
@@ -42,42 +52,37 @@ export function Certifications() {
                 </button>
             </div>
 
-            {/* Desktop exploded stacked deck */}
             <div
-                onMouseEnter={() => setSpread(true)}
-                onMouseLeave={() => setSpread(false)}
+                onMouseEnter={() => isDesktop && setSpread(true)}
+                onMouseLeave={() => isDesktop && setSpread(false)}
                 className="relative grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-5"
             >
                 {ITEMS.map(({ key, year, issuer }, i) => {
-                    // Fan offsets when collapsed (desktop only visually)
-                    const centerOffset = i - 1; // -1, 0, 1
-                    const stackedX = centerOffset * -34;
-                    const stackedY = Math.abs(centerOffset) * 14;
-                    const stackedRotate = centerOffset * 4.5;
-                    const stackedScale = i === 1 ? 1.02 : 0.96;
+                    const centerOffset = i - 1;
+                    const stacked = isDesktop && !reduce && !spread;
 
                     return (
                         <motion.div
                             key={key}
                             initial={false}
                             animate={
-                                reduce || spread
-                                    ? { x: 0, y: 0, rotate: 0, scale: 1 }
-                                    : {
-                                          x: stackedX,
-                                          y: stackedY,
-                                          rotate: stackedRotate,
-                                          scale: stackedScale,
+                                stacked
+                                    ? {
+                                          x: centerOffset * -34,
+                                          y: Math.abs(centerOffset) * 14,
+                                          rotate: centerOffset * 4.5,
+                                          scale: i === 1 ? 1.02 : 0.96,
                                       }
+                                    : { x: 0, y: 0, rotate: 0, scale: 1 }
                             }
                             transition={reduce ? { duration: 0 } : { ...SPRING_DECK, delay: spread ? i * 0.03 : 0 }}
                             style={{ zIndex: spread ? 10 : i === 1 ? 20 : 10 }}
                             className="origin-bottom"
                         >
                             <LiquidCard
-                                tilt={spread}
+                                tilt={isDesktop && spread}
                                 maxTilt={3.5}
-                                className="flex h-full min-h-[210px] flex-col justify-between rounded-4xl p-6 md:p-7"
+                                className="flex h-full min-h-[192px] flex-col justify-between rounded-4xl p-6 md:min-h-[210px] md:p-7"
                             >
                                 <div className="relative z-10 flex items-center justify-between gap-3">
                                     <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-apple-electric/12 text-apple-electric dark:bg-apple-azure/15 dark:text-apple-azure">
@@ -88,7 +93,7 @@ export function Certifications() {
                                     </span>
                                 </div>
 
-                                <div className="relative z-10 mt-8">
+                                <div className="relative z-10 mt-6 md:mt-8">
                                     <p className="text-xs font-medium text-apple-electric dark:text-apple-azure">
                                         {issuer}
                                     </p>

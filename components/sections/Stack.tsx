@@ -55,18 +55,18 @@ export function Stack() {
     }));
 
     return (
-        <section id="stack" className="relative z-10 mx-auto w-full max-w-5xl scroll-mt-24 px-6 pt-14 md:px-8 md:pt-20">
+        <section id="stack" className="relative z-10 mx-auto w-full max-w-5xl scroll-mt-24 px-4 pt-14 sm:px-6 md:px-8 md:pt-20">
             <SectionHeader tag={t("sectionTag")} title={t("sectionTitle")} />
 
-            <div className="mb-6 flex justify-center">
+            <div className="mb-6 flex justify-start overflow-x-auto pb-1 sm:justify-center">
                 <LiquidTabs
                     items={tabItems}
                     activeId={activeId}
                     onChange={(id) => setActiveId(id as ItemId)}
                     ariaLabel={t("sectionTitle")}
-                    className="liquid-pill inline-flex max-w-full flex-wrap justify-center gap-1 rounded-full p-1.5"
+                    className="liquid-pill inline-flex flex-nowrap gap-1 rounded-full p-1.5"
                     dropletClassName="rounded-full"
-                    itemClassName="rounded-full px-4 py-2 text-xs font-medium md:px-5 md:text-sm"
+                    itemClassName="rounded-full px-3.5 py-2 text-xs font-medium sm:px-4 md:px-5 md:text-sm"
                 />
             </div>
 

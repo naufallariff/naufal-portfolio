@@ -186,7 +186,7 @@ export function LiquidTabs({
             onPointerMove={onPointerMove}
             onPointerUp={onPointerUp}
             onPointerCancel={onPointerUp}
-            className={`relative touch-none select-none ${dragging ? "cursor-grabbing" : "cursor-grab"} ${className}`}
+            className={`relative select-none ${isVertical ? "touch-none" : "touch-pan-y"} ${dragging ? "cursor-grabbing" : "cursor-grab"} ${className}`}
         >
             {/* Shared draggable liquid glass droplet */}
             <motion.span

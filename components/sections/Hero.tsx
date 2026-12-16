@@ -100,7 +100,7 @@ export function Hero() {
             id="home"
             onPointerMove={onPointerMove}
             onPointerLeave={onPointerLeave}
-            className="relative flex min-h-[86svh] w-full items-center justify-center overflow-hidden px-6 pb-8 pt-24 md:px-8 md:pb-10 md:pt-28"
+            className="relative flex min-h-[84svh] w-full items-center justify-center overflow-x-clip px-4 pb-8 pt-24 sm:px-6 md:px-8 md:pb-10 md:pt-28"
         >
             {/* Layer 0: Subtle accent aura over ShelfUI dot-matrix canvas */}
             <motion.div
@@ -122,11 +122,11 @@ export function Hero() {
                 </motion.div>
             </motion.div>
 
-            <div className="relative mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-8">
-                {/* Text column */}
+            <div className="relative mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-8">
+                {/* Text column first on mobile so headline and CTAs appear immediately above the fold */}
                 <motion.div
                     style={reduce ? undefined : { x: copyX, y: copyScroll, opacity: heroFade }}
-                    className="relative z-20 order-2 flex flex-col items-start lg:order-1 lg:col-span-6"
+                    className="relative z-20 order-1 flex flex-col items-start lg:col-span-6"
                 >
                     {/* Understated founder link */}
                     <motion.a
@@ -222,7 +222,7 @@ export function Hero() {
                                         animate={{ opacity: 1, y: 0, scale: 1 }}
                                         exit={reduce ? { opacity: 0 } : { opacity: 0, y: 4, scale: 0.97 }}
                                         transition={{ duration: 0.18, ease: [0.2, 0, 0, 1] }}
-                                        className="absolute left-0 top-full z-40 mt-2.5 w-64 origin-top-left"
+                                        className="absolute left-0 top-full z-40 mt-2.5 w-64 max-w-[calc(100vw-2rem)] origin-top-left sm:left-0"
                                     >
                                         <div className="liquid-glass rounded-2xl p-1.5">
                                             {CV_OPTIONS.map((item) => (
@@ -252,7 +252,7 @@ export function Hero() {
                 </motion.div>
 
                 {/* Seamless feathered 2.5D portrait cutout */}
-                <div className="relative order-1 flex items-end justify-center lg:order-2 lg:col-span-6">
+                <div className="relative order-2 flex items-end justify-center lg:col-span-6">
                     <motion.div
                         initial={reduce ? false : { opacity: 0, scale: 0.96, y: 18 }}
                         animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -269,7 +269,7 @@ export function Hero() {
                                       transformPerspective: 1100,
                                   }
                         }
-                        className="relative z-10 w-full max-w-[380px] sm:max-w-[440px] lg:max-w-[540px]"
+                        className="relative z-10 w-full max-w-[290px] sm:max-w-[380px] lg:max-w-[540px]"
                     >
                         <motion.div
                             style={reduce ? undefined : { y: subjectY }}

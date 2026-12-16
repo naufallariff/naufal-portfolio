@@ -77,9 +77,9 @@ export function ProjectSlider() {
 
     return (
         <section id="gallery" className="relative z-10 w-full scroll-mt-24 pt-10 md:pt-14">
-            <div className="mx-auto max-w-6xl px-6 md:px-8">
+            <div className="mx-auto max-w-6xl px-4 sm:px-6 md:px-8">
                 <SectionHeader tag={t("sectionTag")} title={t("sectionTitle")} />
-                <div className="-mt-4 mb-10 flex justify-center">
+                <div className="-mt-4 mb-8 flex justify-center overflow-x-auto pb-1">
                     <LiquidTabs
                         items={FILTERS.map((item) => ({
                             id: item.id,
@@ -91,28 +91,28 @@ export function ProjectSlider() {
                             drag.ref.current?.scrollTo({ left: 0, behavior: "instant" });
                         }}
                         ariaLabel={t("sectionTitle")}
-                        className="liquid-pill flex max-w-full flex-wrap justify-center gap-1 rounded-full p-1.5"
+                        className="liquid-pill inline-flex flex-nowrap gap-1 rounded-full p-1.5"
                         dropletClassName="rounded-full"
                         itemClassName="rounded-full px-4 py-2 text-xs font-medium md:px-5 md:text-sm"
                     />
                 </div>
             </div>
 
-            <div {...drag} className="project-scroll project-card-track flex justify-start gap-6 px-6 py-4 md:justify-center md:px-8" tabIndex={0} aria-label={t("sectionTitle")}>
+            <div {...drag} className="project-scroll project-card-track flex justify-start gap-4 px-4 py-4 sm:gap-6 sm:px-6 md:justify-center md:px-8" tabIndex={0} aria-label={t("sectionTitle")}>
                 {items.map((project, index) => {
                     const title = t(`projects.${project.id}.title`);
                     const tags = t.raw(`projects.${project.id}.tags`) as string[];
                     return (
-                        <article key={project.id} className="project-surface flex w-[85vw] flex-none snap-start flex-col overflow-hidden rounded-4xl p-2.5 md:w-[32rem]">
+                        <article key={project.id} className="project-surface flex w-[88vw] flex-none snap-center flex-col overflow-hidden rounded-4xl p-2 sm:p-2.5 md:w-[32rem] md:snap-start">
                             {/* Unified Liquid Glass browser chrome bezel harmonizing screenshots with portfolio theme */}
                             <div className="overflow-hidden rounded-[1.35rem] border border-black/8 bg-black/[0.03] dark:border-white/10 dark:bg-white/[0.03]">
-                                <div className="flex items-center justify-between border-b border-black/6 px-3.5 py-2 dark:border-white/8">
+                                <div className="flex items-center justify-between border-b border-black/6 px-3 py-2 sm:px-3.5 dark:border-white/8">
                                     <div className="flex items-center gap-1.5" aria-hidden>
                                         <span className="h-2.5 w-2.5 rounded-full bg-slate-300 dark:bg-slate-600" />
                                         <span className="h-2.5 w-2.5 rounded-full bg-slate-300 dark:bg-slate-600" />
                                         <span className="h-2.5 w-2.5 rounded-full bg-slate-300 dark:bg-slate-600" />
                                     </div>
-                                    <span className="max-w-[180px] truncate rounded-full bg-black/[0.04] px-2.5 py-0.5 text-[10px] font-medium text-slate-500 dark:bg-white/[0.06] dark:text-slate-400">
+                                    <span className="max-w-[140px] truncate rounded-full bg-black/[0.04] px-2.5 py-0.5 text-[10px] font-medium text-slate-500 sm:max-w-[200px] dark:bg-white/[0.06] dark:text-slate-400">
                                         {project.host}
                                     </span>
                                     <button
@@ -151,7 +151,7 @@ export function ProjectSlider() {
                 })}
             </div>
 
-            <div className="mx-auto mt-6 flex max-w-6xl justify-end gap-2.5 px-6 md:px-8">
+            <div className="mx-auto mt-6 flex max-w-6xl justify-end gap-2.5 px-4 sm:px-6 md:px-8">
                 <button type="button" aria-label={t("previousProject")} onClick={() => go(-1)} className="liquid-pill project-icon-link rounded-full"><ArrowLeft className="h-4 w-4" strokeWidth={1.75} /></button>
                 <button type="button" aria-label={t("nextProject")} onClick={() => go(1)} className="liquid-pill project-icon-link rounded-full"><ArrowRight className="h-4 w-4" strokeWidth={1.75} /></button>
             </div>
