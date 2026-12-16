@@ -71,7 +71,7 @@ export function Hero() {
 
     const copyX = useTransform(sx, [-1, 1], [-8, 8]);
     const copyScroll = useTransform(scrollYProgress, [0, 1], [0, -48]);
-    const heroFade = useTransform(scrollYProgress, [0, 0.85], [1, 0.25]);
+    const heroFade = useTransform(scrollYProgress, [0, 1], [1, 0.88]);
 
     const onPointerMove = (e: PointerEvent<HTMLElement>) => {
         if (e.pointerType !== "mouse" || reduce || !sectionRef.current) return;
@@ -265,7 +265,6 @@ export function Hero() {
                                       y: subjectScroll,
                                       scale: subjectScale,
                                       rotateY: subjectRotateY,
-                                      opacity: heroFade,
                                       transformPerspective: 1100,
                                   }
                         }
