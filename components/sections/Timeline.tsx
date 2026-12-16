@@ -12,6 +12,7 @@ import { useTranslations } from "next-intl";
 import { Briefcase, ChevronLeft, ChevronRight } from "lucide-react";
 import { SectionHeader } from "../ui/SectionHeader";
 import { LiquidCard } from "../ui/LiquidCard";
+import { useDragScroll } from "../ui/useDragScroll";
 
 type Job = { role: string; company: string; period: string; description: string };
 
@@ -47,7 +48,7 @@ export function Timeline() {
     );
 
     const scrollRef = useRef<HTMLElement>(null);
-    const mobileTrackRef = useRef<HTMLDivElement>(null);
+    const mobileDrag = useDragScroll();
     const [activeIndex, setActiveIndex] = useState(0);
     const [scrollProgress, setScrollProgress] = useState(0);
 
@@ -81,14 +82,14 @@ export function Timeline() {
                 top: top + scrollable * ((clamped + 0.05) / jobs.length),
                 behavior: "smooth",
             });
-        } else if (mobileTrackRef.current) {
-            const card = mobileTrackRef.current.children[clamped] as HTMLElement | undefined;
+        } else if (mobileDrag.ref.current) {
+            const card = mobileDrag.ref.current.children[clamped] as HTMLElement | undefined;
             card?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", inline: "center", block: "nearest" });
         }
     };
 
     const onMobileTrackScroll = () => {
-        const track = mobileTrackRef.current;
+        const track = mobileDrag.ref.current;
         if (!track) return;
         const center = track.scrollLeft + track.clientWidth / 2;
         let bestIdx = 0;
@@ -221,11 +222,11 @@ export function Timeline() {
                     </div>
                 </div>
 
-                {/* Mobile free continuous native swipe carousel */}
+                {/* Mobile free continuous native swipe + drag carousel */}
                 <div
-                    ref={mobileTrackRef}
+                    {...mobileDrag}
                     onScroll={onMobileTrackScroll}
-                    className="no-scrollbar -mx-4 flex gap-3.5 overflow-x-auto overscroll-x-contain px-4 pb-2 md:hidden"
+                    className="no-scrollbar -mx-4 flex cursor-grab select-none gap-3.5 overflow-x-auto overscroll-x-contain px-4 pb-2 active:cursor-grabbing md:hidden"
                     style={{ scrollSnapType: "x proximity", WebkitOverflowScrolling: "touch" }}
                 >
                     {jobs.map((job, idx) => {

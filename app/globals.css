@@ -291,6 +291,7 @@
   .project-image-track {
     display: flex;
     overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
   }
 
   .project-icon-link {
