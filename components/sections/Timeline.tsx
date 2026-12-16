@@ -49,6 +49,7 @@ export function Timeline() {
 
     const scrollRef = useRef<HTMLElement>(null);
     const mobileDrag = useDragScroll();
+    const scrollRafRef = useRef(0);
     const [activeIndex, setActiveIndex] = useState(0);
     const [scrollProgress, setScrollProgress] = useState(0);
 
@@ -89,21 +90,25 @@ export function Timeline() {
     };
 
     const onMobileTrackScroll = () => {
-        const track = mobileDrag.ref.current;
-        if (!track) return;
-        const center = track.scrollLeft + track.clientWidth / 2;
-        let bestIdx = 0;
-        let bestDist = Infinity;
-        Array.from(track.children).forEach((child, idx) => {
-            const el = child as HTMLElement;
-            const elCenter = el.offsetLeft + el.offsetWidth / 2;
-            const dist = Math.abs(elCenter - center);
-            if (dist < bestDist) {
-                bestDist = dist;
-                bestIdx = idx;
-            }
+        if (scrollRafRef.current) return;
+        scrollRafRef.current = requestAnimationFrame(() => {
+            scrollRafRef.current = 0;
+            const track = mobileDrag.ref.current;
+            if (!track) return;
+            const center = track.scrollLeft + track.clientWidth / 2;
+            let bestIdx = 0;
+            let bestDist = Infinity;
+            Array.from(track.children).forEach((child, idx) => {
+                const el = child as HTMLElement;
+                const elCenter = el.offsetLeft + el.offsetWidth / 2;
+                const dist = Math.abs(elCenter - center);
+                if (dist < bestDist) {
+                    bestDist = dist;
+                    bestIdx = idx;
+                }
+            });
+            setActiveIndex((prev) => (prev === bestIdx ? prev : bestIdx));
         });
-        if (bestIdx !== activeIndex) setActiveIndex(bestIdx);
     };
 
     return (
@@ -222,12 +227,12 @@ export function Timeline() {
                     </div>
                 </div>
 
-                {/* Mobile free continuous native swipe + drag carousel */}
+                {/* Mobile 100% free continuous horizontal scroll + drag carousel */}
                 <div
                     {...mobileDrag}
                     onScroll={onMobileTrackScroll}
                     className="no-scrollbar -mx-4 flex cursor-grab select-none gap-3.5 overflow-x-auto overscroll-x-contain px-4 pb-2 active:cursor-grabbing md:hidden"
-                    style={{ scrollSnapType: "x proximity", WebkitOverflowScrolling: "touch" }}
+                    style={{ WebkitOverflowScrolling: "touch" }}
                 >
                     {jobs.map((job, idx) => {
                         const jobTags = getRoleTags(job.role);

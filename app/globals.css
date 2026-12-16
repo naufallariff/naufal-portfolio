@@ -81,7 +81,7 @@
   }
 
   html {
-    scroll-behavior: smooth;
+    scroll-behavior: auto;
     scroll-padding-top: 6.5rem;
     background-color: var(--bg);
     color: var(--fg);
@@ -182,13 +182,13 @@
 }
 
 @layer utilities {
-  /* Single unified Apple Liquid Glass surface across ALL cards (dot-matrix subtly refracts through) */
+  /* Single unified Apple Liquid Glass surface (tuned blur for silky 60fps scrolling) */
   .liquid-glass {
     position: relative;
     isolation: isolate;
     background: linear-gradient(155deg, var(--glass-top) 0%, var(--glass-bottom) 100%);
-    -webkit-backdrop-filter: blur(18px) saturate(175%);
-    backdrop-filter: blur(18px) saturate(175%);
+    -webkit-backdrop-filter: blur(10px) saturate(145%);
+    backdrop-filter: blur(10px) saturate(145%);
     border: 1px solid var(--glass-line);
     box-shadow: var(--glass-shadow);
   }
@@ -252,11 +252,11 @@
     }
   }
 
-  /* Project cards share the EXACT same unified Apple Liquid Glass material */
+  /* Project cards share the EXACT same tuned Apple Liquid Glass material */
   .project-surface {
     background: linear-gradient(155deg, var(--glass-top) 0%, var(--glass-bottom) 100%);
-    -webkit-backdrop-filter: blur(16px) saturate(165%);
-    backdrop-filter: blur(16px) saturate(165%);
+    -webkit-backdrop-filter: blur(10px) saturate(145%);
+    backdrop-filter: blur(10px) saturate(145%);
     border: 1px solid var(--glass-line);
     box-shadow: var(--glass-shadow);
   }
@@ -266,7 +266,6 @@
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
     overscroll-behavior-x: contain;
-    scroll-snap-type: x proximity;
     cursor: grab;
     user-select: none;
   }
