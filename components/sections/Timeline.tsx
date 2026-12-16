@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
+import { useRef, useState } from "react";
 import {
     motion,
     AnimatePresence,
@@ -47,7 +47,7 @@ export function Timeline() {
     );
 
     const scrollRef = useRef<HTMLElement>(null);
-    const swipeStartX = useRef<number | null>(null);
+    const mobileTrackRef = useRef<HTMLDivElement>(null);
     const [activeIndex, setActiveIndex] = useState(0);
     const [scrollProgress, setScrollProgress] = useState(0);
 
@@ -81,21 +81,28 @@ export function Timeline() {
                 top: top + scrollable * ((clamped + 0.05) / jobs.length),
                 behavior: "smooth",
             });
+        } else if (mobileTrackRef.current) {
+            const card = mobileTrackRef.current.children[clamped] as HTMLElement | undefined;
+            card?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", inline: "center", block: "nearest" });
         }
     };
 
-    const onCardPointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
-        if (e.pointerType === "mouse") return;
-        swipeStartX.current = e.clientX;
-    };
-
-    const onCardPointerUp = (e: ReactPointerEvent<HTMLDivElement>) => {
-        if (swipeStartX.current === null || e.pointerType === "mouse") return;
-        const deltaX = e.clientX - swipeStartX.current;
-        swipeStartX.current = null;
-        if (Math.abs(deltaX) > 48) {
-            jumpToIndex(activeIndex + (deltaX < 0 ? 1 : -1));
-        }
+    const onMobileTrackScroll = () => {
+        const track = mobileTrackRef.current;
+        if (!track) return;
+        const center = track.scrollLeft + track.clientWidth / 2;
+        let bestIdx = 0;
+        let bestDist = Infinity;
+        Array.from(track.children).forEach((child, idx) => {
+            const el = child as HTMLElement;
+            const elCenter = el.offsetLeft + el.offsetWidth / 2;
+            const dist = Math.abs(elCenter - center);
+            if (dist < bestDist) {
+                bestDist = dist;
+                bestIdx = idx;
+            }
+        });
+        if (bestIdx !== activeIndex) setActiveIndex(bestIdx);
     };
 
     return (
@@ -214,12 +221,59 @@ export function Timeline() {
                     </div>
                 </div>
 
-                {/* Single compact Liquid Glass detail card (one-finger swipeable on mobile) */}
+                {/* Mobile free continuous native swipe carousel */}
                 <div
-                    onPointerDown={onCardPointerDown}
-                    onPointerUp={onCardPointerUp}
-                    className="touch-pan-y"
+                    ref={mobileTrackRef}
+                    onScroll={onMobileTrackScroll}
+                    className="no-scrollbar -mx-4 flex gap-3.5 overflow-x-auto overscroll-x-contain px-4 pb-2 md:hidden"
+                    style={{ scrollSnapType: "x proximity", WebkitOverflowScrolling: "touch" }}
                 >
+                    {jobs.map((job, idx) => {
+                        const jobTags = getRoleTags(job.role);
+                        return (
+                            <article
+                                key={job.role + job.company}
+                                className="liquid-glass flex w-[84vw] flex-none snap-center flex-col justify-between rounded-3xl p-5"
+                            >
+                                <div className="relative z-10">
+                                    <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
+                                        <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-apple-electric dark:text-apple-azure">
+                                            <Briefcase className="h-3.5 w-3.5" strokeWidth={1.75} />
+                                            <span className="truncate">{job.company}</span>
+                                        </span>
+                                        <span className="rounded-full border border-black/8 bg-black/[0.04] px-2.5 py-0.5 text-[11px] font-medium tabular-nums text-slate-600 dark:border-white/10 dark:bg-white/[0.06] dark:text-slate-300">
+                                            {job.period}
+                                        </span>
+                                    </div>
+                                    <h3 className="text-lg font-bold leading-snug tracking-[-0.02em] text-slate-900 dark:text-white">
+                                        {job.role}
+                                    </h3>
+                                    <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                                        {job.description}
+                                    </p>
+                                </div>
+                                <div className="relative z-10 mt-4 flex items-center justify-between gap-2 border-t border-black/8 pt-3 dark:border-white/10">
+                                    <div className="flex flex-wrap gap-1.5">
+                                        {jobTags.slice(0, 3).map((tag) => (
+                                            <span
+                                                key={tag}
+                                                className="rounded-full border border-black/6 bg-black/[0.03] px-2.5 py-0.5 text-[11px] font-medium text-slate-600 dark:border-white/10 dark:bg-white/[0.06] dark:text-slate-300"
+                                            >
+                                                {tag}
+                                            </span>
+                                        ))}
+                                    </div>
+                                    <span className="shrink-0 text-[11px] font-medium tabular-nums text-slate-500 dark:text-slate-400">
+                                        {idx + 1}/{jobs.length}
+                                    </span>
+                                </div>
+                            </article>
+                        );
+                    })}
+                </div>
+
+                {/* Desktop single compact Liquid Glass detail card */}
+                <div className="hidden md:block">
                 <LiquidCard tilt maxTilt={2} className="rounded-4xl p-6 md:p-8">
                     <AnimatePresence mode="wait" initial={false}>
                         <motion.div

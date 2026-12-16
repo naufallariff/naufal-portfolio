@@ -264,7 +264,9 @@
   .project-scroll {
     overflow-x: auto;
     scrollbar-width: none;
-    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
     cursor: grab;
     user-select: none;
   }
