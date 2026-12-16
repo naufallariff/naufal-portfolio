@@ -79,7 +79,7 @@ export function ProjectSlider() {
         <section id="gallery" className="relative z-10 w-full scroll-mt-24 pt-10 md:pt-14">
             <div className="mx-auto max-w-6xl px-4 sm:px-6 md:px-8">
                 <SectionHeader tag={t("sectionTag")} title={t("sectionTitle")} />
-                <div className="-mt-4 mb-8 flex justify-center overflow-x-auto pb-1">
+                <div className="no-scrollbar -mt-4 mb-8 flex justify-center overflow-x-auto pb-1">
                     <LiquidTabs
                         items={FILTERS.map((item) => ({
                             id: item.id,

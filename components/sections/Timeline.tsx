@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import {
     motion,
     AnimatePresence,
@@ -47,6 +47,7 @@ export function Timeline() {
     );
 
     const scrollRef = useRef<HTMLElement>(null);
+    const swipeStartX = useRef<number | null>(null);
     const [activeIndex, setActiveIndex] = useState(0);
     const [scrollProgress, setScrollProgress] = useState(0);
 
@@ -80,6 +81,20 @@ export function Timeline() {
                 top: top + scrollable * ((clamped + 0.05) / jobs.length),
                 behavior: "smooth",
             });
+        }
+    };
+
+    const onCardPointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
+        if (e.pointerType === "mouse") return;
+        swipeStartX.current = e.clientX;
+    };
+
+    const onCardPointerUp = (e: ReactPointerEvent<HTMLDivElement>) => {
+        if (swipeStartX.current === null || e.pointerType === "mouse") return;
+        const deltaX = e.clientX - swipeStartX.current;
+        swipeStartX.current = null;
+        if (Math.abs(deltaX) > 48) {
+            jumpToIndex(activeIndex + (deltaX < 0 ? 1 : -1));
         }
     };
 
@@ -199,7 +214,12 @@ export function Timeline() {
                     </div>
                 </div>
 
-                {/* Single compact Liquid Glass detail card */}
+                {/* Single compact Liquid Glass detail card (one-finger swipeable on mobile) */}
+                <div
+                    onPointerDown={onCardPointerDown}
+                    onPointerUp={onCardPointerUp}
+                    className="touch-pan-y"
+                >
                 <LiquidCard tilt maxTilt={2} className="rounded-4xl p-6 md:p-8">
                     <AnimatePresence mode="wait" initial={false}>
                         <motion.div
@@ -248,7 +268,7 @@ export function Timeline() {
                                         type="button"
                                         onClick={() => jumpToIndex(activeIndex - 1)}
                                         aria-label={t("previousRole")}
-                                        className="liquid-pill liquid-press flex h-8 w-8 items-center justify-center rounded-full text-slate-700 hover:text-apple-electric dark:text-slate-200 dark:hover:text-apple-azure"
+                                        className="liquid-pill liquid-press flex h-10 w-10 items-center justify-center rounded-full text-slate-700 hover:text-apple-electric md:h-9 md:w-9 dark:text-slate-200 dark:hover:text-apple-azure"
                                     >
                                         <ChevronLeft className="h-4 w-4" strokeWidth={1.75} />
                                     </button>
@@ -256,7 +276,7 @@ export function Timeline() {
                                         type="button"
                                         onClick={() => jumpToIndex(activeIndex + 1)}
                                         aria-label={t("nextRole")}
-                                        className="liquid-pill liquid-press flex h-8 w-8 items-center justify-center rounded-full text-slate-700 hover:text-apple-electric dark:text-slate-200 dark:hover:text-apple-azure"
+                                        className="liquid-pill liquid-press flex h-10 w-10 items-center justify-center rounded-full text-slate-700 hover:text-apple-electric md:h-9 md:w-9 dark:text-slate-200 dark:hover:text-apple-azure"
                                     >
                                         <ChevronRight className="h-4 w-4" strokeWidth={1.75} />
                                     </button>
@@ -265,6 +285,7 @@ export function Timeline() {
                         </motion.div>
                     </AnimatePresence>
                 </LiquidCard>
+                </div>
             </div>
         </section>
     );

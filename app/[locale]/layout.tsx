@@ -10,6 +10,7 @@ import { ThemeProvider } from "../../components/ThemeProvider";
 import { NavBar } from "../../components/ui/NavBar";
 import { AmbientBackground } from "@/components/ui/AmbientBackground";
 import { LiquidCursor } from "@/components/ui/LiquidCursor";
+import { MobileDock } from "@/components/ui/MobileDock";
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -92,6 +93,7 @@ export default async function RootLayout({
               <LiquidCursor />
               <NavBar />
               <main className="relative z-10 flex w-full flex-col items-center">{children}</main>
+              <MobileDock />
             </MotionConfig>
           </ThemeProvider>
         </NextIntlClientProvider>

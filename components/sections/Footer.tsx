@@ -17,7 +17,7 @@ export function Footer() {
     const reduce = useReducedMotion();
 
     return (
-        <footer id="contact" className="relative z-10 mx-auto w-full max-w-5xl scroll-mt-24 px-4 pb-10 pt-14 sm:px-6 md:px-8 md:pb-12 md:pt-20">
+        <footer id="contact" className="relative z-10 mx-auto w-full max-w-5xl scroll-mt-24 px-4 pb-28 pt-14 sm:px-6 md:px-8 md:pb-12 md:pt-20">
             <motion.div
                 initial={reduce ? false : { opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
