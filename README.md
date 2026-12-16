@@ -14,13 +14,14 @@ A high-performance, fluid, and responsive personal portfolio web application des
 
 ## ✨ Key Features
 
-* **🍏 Optical Liquid Glass Interface:** Tuned glassmorphism (`backdrop-filter`), specular rim reflections, pointer-tracked radial sheen (`LiquidCard`), concentric radii, and physical `0.96` active press feedback.
-* **✨ Full 2.5D Parallax Hero:** Transparent portrait cutout floating across multi-plane scroll & pointer depth layers with dual-tone azure/amber lighting matching the subject.
-* **💎 GPU-Composited Caustic Backdrop:** Pure `transform3d` drifting radial light fields (`AmbientBackground`) that pause automatically when the browser tab is hidden—replacing heavy SVG mask loops.
-* **🔷 Custom Personal Monogram:** Geometric NA ribbon SVG logo (`BrandMark`) used across navigation, footer, and generated app/apple icons.
-* **🌐 Internationalization (i18n):** Native multi-language routing (`en` / `id`) powered by `next-intl` with `Plus Jakarta Sans` typography via `next/font/google`.
-* **🌓 Dynamic Theme Switching:** FOUC-free Light/Dark toggling with transition suppression so colors never smear.
-* **♿️ Accessible & Reduced-Motion Safe:** Full `<MotionConfig reducedMotion="user">` compliance, visible keyboard focus rings, and touch-safe `@media (hover: hover)` gating.
+* **🍏 Optical Liquid Glass Interface:** Unified translucent glassmorphism (`backdrop-filter: blur(10px) saturate(145%)`), specular highlights, pointer-tracked radial sheen (`LiquidCard`), magnetic CTAs (`MagneticButton`), and tactile press feedback.
+* **🏔️ 3D Wireframe Terrain Canvas:** Lightweight pure 2D HTML5 `<canvas>` elevation mesh (`AmbientBackground`) inspired by spatial LiDAR contours, adaptive to light/dark themes, paused on hidden tabs and reduced motion.
+* **✨ 2.5D Cutout Hero & Kinetic Type:** Seamless transparent WebP portrait cutout (`naufal-portrait-v2.webp`) with scroll/pointer depth parallax and staggered masked headline entrance.
+* **💧 Draggable Liquid Navigation:** Smart hide/show floating capsule (`NavBar`) with draggable water-droplet indicator (`LiquidTabs`), velocity-reactive marquee (`VelocityMarquee`), and contextual desktop cursor pill (`LiquidCursor`).
+* **📱 One-Hand Mobile Ergonomics:** Bottom thumb-zone dock (`MobileDock`), zero-scrollbar 4-column services grid, native free continuous card scrolling on `Work History` and `Selected Work`, and mandatory 1-image snap inside project preview slideshows.
+* **🔷 Custom Personal Monogram:** Modern fluid **N** ribbon logo (`BrandMark`) across navigation, footer, `app/icon.tsx`, `app/apple-icon.tsx`, and `opengraph-image.tsx`.
+* **📄 Lightweight Public CVs:** Two static PDF downloads (~194 KB each) for Web Builder and Data Annotator roles inside `public/docs/`.
+* **🌐 Internationalization (i18n):** Native `en` (clear A2 level) / `id` (natural humanized copy) routing via `next-intl` with `Plus Jakarta Sans` typography.
 
 ---
 

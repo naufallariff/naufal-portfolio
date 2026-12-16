@@ -1,40 +1,40 @@
 {
     "Meta": {
-        "title": "Muhammad Naufal Arif | Software Engineer & Pendiri ShelfUI",
-        "description": "Software engineer berorientasi produk, pendiri ShelfUI, dan spesialis QA data 3D LiDAR yang membangun aplikasi web serta desktop untuk klien global."
+        "title": "Muhammad Naufal Arif | Pengembang Web & QA Data",
+        "description": "Muhammad Naufal Arif membangun landing page, katalog produk, dan aplikasi desktop, serta memeriksa kualitas data 3D LiDAR secara remote dari Indonesia."
     },
     "Navigation": {
         "home": "Beranda",
         "journey": "Pengalaman",
         "gallery": "Proyek",
-        "stack": "Kapabilitas",
-        "certs": "Sertifikasi",
+        "stack": "Layanan",
+        "certs": "Sertifikat",
         "contact": "Kontak",
         "switchLang": "Ganti bahasa",
         "toggleTheme": "Ganti tema",
         "menu": "Menu"
     },
     "Hero": {
-        "founderLine": "Pendiri ShelfUI",
+        "founderLine": "Pembuat ShelfUI",
         "name": "Muhammad Naufal Arif",
-        "role": "Software engineer berorientasi produk & QA data",
-        "about": "Saya merancang dan membangun produk web cepat, aplikasi desktop, serta antarmuka yang bersih untuk founder dan tim, dengan ketelitian dari pengalaman QA data 3D LiDAR.",
-        "btnExplore": "Mulai proyek",
+        "role": "Pengembang web dan spesialis QA data",
+        "about": "Saya membuat landing page dan katalog produk yang memudahkan calon pembeli menghubungi usaha Anda. Di sisi lain, saya juga memeriksa kualitas data 3D LiDAR dan anotasi 4D. Saya bekerja remote dari Indonesia.",
+        "btnExplore": "Diskusikan proyek",
         "btnDownload": "Unduh CV",
-        "cvWeb": "CV Web Engineering",
-        "cvData": "CV Data Annotation"
+        "cvWeb": "CV Web Builder",
+        "cvData": "CV Data Annotator"
     },
     "Metrics": {
         "items": {
             "qa": {
-                "title": "Ketelitian",
+                "title": "Fokus utama",
                 "value": "Data QA",
-                "description": "Mengaudit label 3D LiDAR, batas objek, dan ID pelacakan agar patuh pada pedoman proyek."
+                "description": "Memeriksa label objek, batas kotak, dan ID pelacakan agar sesuai aturan proyek."
             },
             "web": {
-                "title": "Rekayasa",
+                "title": "Web & aplikasi",
                 "value": "Full-Stack",
-                "description": "Membangun aplikasi web dan desktop yang andal dari desain basis data hingga antarmuka."
+                "description": "Mengerjakan landing page, katalog produk, hingga aplikasi desktop offline."
             },
             "gpa": {
                 "title": "Pendidikan",
@@ -53,37 +53,37 @@
                 "role": "Pengembang aplikasi & situs",
                 "company": "Uwais Telur",
                 "period": "Des 2026",
-                "description": "Menyelesaikan dan menyerahkan tahap kedua: POS desktop offline berbasis Tauri, Rust, React, dan SQLite, landing page usaha dwibahasa, serta situs rilis untuk Uwais Telur. Prototipe Node.js sebelumnya merupakan bagian dari tugas akademik."
+                "description": "Menyerahkan satu proyek bisnis dengan tiga hasil: POS desktop Windows offline (Tauri, Rust, React, SQLite), situs katalog produk dwibahasa, dan halaman rilis. Prototipe Node.js 2025 sebelumnya merupakan tugas kuliah."
             },
             {
                 "role": "Spesialis QA Data - Semantic OCC",
                 "company": "PT Daligent Solusi Indonesia (KUPU)",
                 "period": "Mei 2026 - Sep 2026",
-                "description": "Memeriksa point cloud 3D LiDAR yang sudah dilabeli, mengaudit kategori dan batas objek, serta menulis masukan perbaikan yang jelas bagi anotator sesuai pedoman proyek."
+                "description": "Memeriksa point cloud 3D LiDAR yang sudah diberi label. Mengecek kategori dan batas objek, lalu menulis catatan perbaikan yang jelas agar anotator bisa langsung membetulkannya."
             },
             {
                 "role": "Anotator Data - Semantic OCC",
                 "company": "PT Daligent Solusi Indonesia (KUPU)",
                 "period": "Mar 2026 - Mei 2026",
-                "description": "Melabeli objek pada point cloud 3D LiDAR dan memeriksa batas spasial agar titik antar kategori tidak tercampur."
+                "description": "Memberi label objek pada point cloud 3D LiDAR. Menjaga batas titik antar kategori agar tidak tercampur."
             },
             {
                 "role": "Anotator Data - Rambu Lalu Lintas 4D",
                 "company": "PT Daligent Solusi Indonesia (KUPU)",
                 "period": "Feb 2026 - Mar 2026",
-                "description": "Menganotasi rambu lalu lintas dan objek dinamis dengan bounding box lintas rangkaian frame, sambil menjaga konsistensi ID objek."
+                "description": "Menandai rambu lalu lintas dan objek bergerak dengan bounding box lintas frame. Menjaga ID tiap objek tetap sama dari awal sampai akhir."
             },
             {
                 "role": "Administrator Audit Internal",
                 "company": "PT Panca Mitra Prima Sejahtera",
                 "period": "Nov 2025 - Jan 2026",
-                "description": "Bekerja di operasional sebelum beralih ke teknologi. Mencocokkan dokumen perusahaan dengan catatan dan memantau mutasi stok antar cabang, yang melatih ketelitian menemukan selisih sejak awal."
+                "description": "Mencocokkan dokumen perusahaan dengan catatan stok antar cabang. Pekerjaan ini melatih ketelitian menemukan selisih kecil sejak awal."
             },
             {
                 "role": "Instruktur dan Administrator Akademik",
                 "company": "Pondok Pesantren Ibnu Jauzi",
                 "period": "2018 - 2021",
-                "description": "Mengajar nahwu dan shorof serta mengelola administrasi akademik; terbiasa menjelaskan aturan rumit dengan bahasa sederhana."
+                "description": "Mengajar tata bahasa Arab (nahwu dan shorof) serta mengurus data akademik. Terbiasa menjelaskan aturan rumit dengan kalimat sederhana."
             }
         ],
         "showMore": "Tampilkan {count} lagi",
@@ -94,7 +94,7 @@
         "sectionTitle": "Karya pilihan",
         "explore": "Lihat proyek",
         "filterAll": "Semua",
-        "filterAI": "AI & Data QA",
+        "filterAI": "Data QA",
         "filterWeb": "Web",
         "filterUIUX": "UI/UX",
         "filterData": "Sistem",
@@ -102,7 +102,7 @@
             "uwais": {
                 "title": "Uwais Telur desktop POS",
                 "category": "Proyek Uwais Telur",
-                "desc": "Diserahkan Desember 2026. Aplikasi desktop offline untuk penjualan, pembelian, dan stok dengan Tauri, Rust, React, dan SQLite. Screenshot menampilkan v2.0.0 dengan data demo sintetis.",
+                "desc": "Diserahkan Desember 2026. Aplikasi desktop Windows offline untuk penjualan, pembelian, dan stok memakai Tauri, Rust, React, dan SQLite. Screenshot menampilkan v2.0.0 dengan data demo.",
                 "tags": [
                     "Tauri",
                     "Rust",
@@ -113,7 +113,7 @@
             "uwaisWebsite": {
                 "title": "Uwais Telur website",
                 "category": "Situs usaha",
-                "desc": "Landing page dwibahasa dan katalog telur dengan kontak WhatsApp langsung serta peta lokasi. Diserahkan Desember 2026 bersama POS desktop dan situs rilis.",
+                "desc": "Katalog telur dwibahasa dengan tautan pesan lewat WhatsApp, jam buka, dan peta lokasi. Diserahkan Desember 2026 bersama POS desktop dan halaman rilis.",
                 "tags": [
                     "HTML",
                     "CSS",
@@ -134,7 +134,7 @@
         },
         "fullImage": "Buka screenshot penuh",
         "slideshow": "Screenshot {title}",
-        "swipeImages": "Geser atau gunakan tombol panah untuk melihat screenshot",
+        "swipeImages": "Geser atau tekan panah untuk melihat screenshot",
         "showImage": "Tampilkan screenshot {number}",
         "pauseSlides": "Jeda slideshow",
         "playSlides": "Putar slideshow",
@@ -144,32 +144,32 @@
         "nextProject": "Proyek berikutnya"
     },
     "Stack": {
-        "sectionTag": "Kapabilitas",
-        "sectionTitle": "Cara saya membantu klien",
+        "sectionTag": "Layanan",
+        "sectionTitle": "Yang bisa saya bantu",
         "ai": {
             "short": "Data QA",
             "title": "Anotasi & QA data",
-            "desc": "Pemetaan point cloud 3D LiDAR, segmentasi semantik, pelacakan bounding box 4D, dan audit kualitas terstruktur untuk menjaga dataset tetap bersih."
+            "desc": "Saya melabeli point cloud 3D LiDAR serta frame 4D, lalu memeriksa hasilnya terhadap pedoman agar dataset Anda tetap bersih."
         },
         "web": {
-            "short": "Web & Aplikasi",
-            "title": "Pengembangan web & desktop",
-            "desc": "Membangun landing page responsif, katalog produk, dan aplikasi desktop offline dengan UX rapi serta arsitektur mudah dirawat."
+            "short": "Situs web",
+            "title": "Landing page & katalog",
+            "desc": "Butuh halaman ringkas agar pembeli mudah menghubungi Anda? Saya membangun landing page responsif, katalog produk dengan tautan WhatsApp, dan perbaikan UI kecil."
         },
         "data": {
             "short": "Sistem",
             "title": "Data & deployment",
-            "desc": "Skema basis data yang andal, build otomatis, dan deployment cepat di Cloudflare Pages serta Vercel."
+            "desc": "Basis data lokal atau cloud yang sederhana, build bersih, serta hosting cepat di Cloudflare Pages atau Vercel. Pilihan hosting kita sepakati dulu sebelum pengerjaan."
         },
         "cert": {
-            "short": "Kolaborasi",
-            "title": "Kolaborasi asinkron yang jelas",
-            "desc": "Terbiasa bekerja lintas zona waktu dengan laporan tertulis yang ringkas, dokumentasi kasus tepi, dan serah terima rapi."
+            "short": "Cara kerja",
+            "title": "Alur kerja remote yang jelas",
+            "desc": "Kapasitas kerja remote hingga 20 jam per minggu. Ruang lingkup, putaran revisi, dan tanggal serah terima disepakati sejak awal. Bahasa Inggris: B1-B2."
         }
     },
     "Certifications": {
-        "sectionTag": "Kredensial",
-        "sectionTitle": "Sertifikasi",
+        "sectionTag": "Sertifikat",
+        "sectionTitle": "Pelatihan & sertifikat",
         "items": {
             "ibm": "Code Generation dengan IBM Granite, IBM SkillsBuild",
             "gamelab": "Bootcamp Backend Developer, Gamelab Indonesia",
@@ -178,17 +178,17 @@
         "issued": "Terbit"
     },
     "Footer": {
-        "headline": "Mari bangun sesuatu yang bertahan lama.",
-        "subline": "Saat ini terbuka untuk proyek terpilih di bidang pengembangan web, sistem antarmuka, dan QA data.",
+        "headline": "Butuh situs yang jelas atau data yang bersih?",
+        "subline": "Ceritakan proyek atau pemeriksaan data yang Anda butuhkan. Saya akan membalas dengan rencana kerja sederhana.",
         "emailText": "Kirim email",
         "rights": "© 2026 Muhammad Naufal Arif. Hak cipta dilindungi.",
         "location": "Tangerang, Indonesia",
         "copied": "Tersalin ke clipboard",
-        "studioText": "Jelajahi ShelfUI: pustaka antarmuka web"
+        "studioText": "Lihat ShelfUI: pustaka antarmuka web saya"
     },
     "NotFound": {
         "title": "Halaman tidak ditemukan",
-        "description": "Halaman yang dicari tidak tersedia atau sudah dipindahkan.",
+        "description": "Halaman ini tidak ada atau sudah dipindahkan.",
         "back": "Kembali ke beranda"
     }
 }
